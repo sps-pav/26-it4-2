@@ -1,18 +1,11 @@
-# ⚽ KopačkyShop
-
-Školní e-shop s fotbalovými kopačkami (Nike, Adidas, Puma). Flask + SQLite, tmavě zelený motiv.
-
-## Spuštění (Windows)
-1. Otevři příkazový řádek ve složce `KopackyShop`.
+KopačkyShop
+1. stahnout slozku
 2. `py -m venv .venv`
 3. `.venv\Scripts\activate`
 4. `py -m pip install -r requirements.txt`
 5. `py app.py`
-6. Otevři http://127.0.0.1:5000
+6. http://127.0.0.1:5000
 
-(macOS/Linux: `source .venv/bin/activate`.) Při prvním spuštění se sama vytvoří databáze `obchod.db`.
-
-## Demo účty
 - Zákazník: `zakaznik@demo.cz` / `demo1234`
 - Admin: `admin@demo.cz` / `demo1234`
 
