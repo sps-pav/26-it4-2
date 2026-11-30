@@ -1,0 +1,496 @@
+/* =====================================================================
+   Hebká – jediný CSS soubor pro celý web (bez Bootstrapu a podobně)
+   Styl: čistý a jednoduchý, bílé pozadí, produkty mají kolem sebe místo.
+   ===================================================================== */
+
+/* ---------- BARVY ----------
+   Všechny barvy jsou tady na jednom místě. Když chceš změnit barvu
+   celého webu, stačí přepsat hodnotu tady a změní se všude. */
+:root {
+    --pozadi: #ffffff;        /* pozadí stránky */
+    --text: #1a1a1a;          /* běžný text, tlačítka */
+    --sedy-text: #757575;     /* méně důležitý text */
+    --linka: #e5e5e5;         /* tenké čáry a okraje */
+    --svetla: #f5f5f5;        /* světle šedé plochy */
+    --hlavni: #1a1a1a;        /* tlačítka, ceny, sloupce v grafech */
+    --hlavni-tmava: #444444;  /* tlačítko po najetí myší */
+    --zelena: #2e7d32;        /* skladem, povedlo se */
+    --cervena: #b3261e;       /* vyprodáno, chyba */
+}
+
+/* ---------- ZÁKLAD ---------- */
+* {
+    box-sizing: border-box;   /* šířka prvku včetně okrajů = méně počítání */
+}
+
+body {
+    margin: 0;
+    font-family: Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--pozadi);
+}
+
+h1 { font-size: 1.7rem; font-weight: normal; margin: 0 0 10px; }
+h2 { font-size: 1.05rem; margin: 28px 0 10px; }
+a  { color: var(--text); }
+
+/* ---------- HLAVIČKA A MENU ---------- */
+.hlavicka {
+    display: flex;            /* logo a menu vedle sebe */
+    flex-wrap: wrap;          /* na mobilu se menu zalomí pod logo */
+    align-items: center;
+    gap: 10px 32px;
+    padding: 18px 32px;
+    border-bottom: 1px solid var(--linka);
+}
+
+.logo {
+    color: var(--text);
+    font-size: 1.25rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 20px;
+    font-size: 0.95rem;
+}
+
+.menu a, .menu span {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.menu span {
+    color: var(--sedy-text);
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+.menu-ucet {
+    margin-left: auto;        /* košík a účet úplně vpravo */
+}
+
+/* ---------- OBSAH STRÁNKY ---------- */
+.obsah {
+    max-width: 1100px;        /* obsah nebude na širokém monitoru roztažený */
+    margin: 0 auto;           /* a bude uprostřed */
+    padding: 32px 24px 64px;
+}
+
+.perex {
+    font-size: 1.1rem;
+    color: var(--sedy-text);
+}
+
+.poznamka, .info {
+    font-size: 0.85rem;
+    color: var(--sedy-text);
+}
+
+.upozorneni {
+    padding: 10px 14px;
+    background: var(--svetla);
+}
+
+code {
+    padding: 1px 5px;
+    background: var(--svetla);
+}
+
+/* ---------- ZPRÁVY (flash) ---------- */
+.zprava {
+    padding: 10px 14px;
+    background: var(--svetla);
+}
+
+.zprava-ok    { border-left: 3px solid var(--zelena); }
+.zprava-chyba { border-left: 3px solid var(--cervena); color: var(--cervena); }
+
+/* ---------- PATIČKA ---------- */
+.paticka {
+    padding: 24px;
+    border-top: 1px solid var(--linka);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--sedy-text);
+}
+
+/* ---------- TLAČÍTKA ---------- */
+button, .tlacitko {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 0;
+    background: var(--hlavni);
+    color: #ffffff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .tlacitko:hover {
+    background: var(--hlavni-tmava);
+}
+
+/* Méně výrazné tlačítko (Změnit, Odebrat, Skrýt) */
+.tlacitko-svetle {
+    padding: 6px 12px;
+    border: 1px solid var(--linka);
+    background: #ffffff;
+    color: var(--text);
+}
+
+.tlacitko-svetle:hover {
+    background: var(--svetla);
+}
+
+.tlacitka {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+/* ---------- FORMULÁŘE ---------- */
+input, select, textarea {
+    padding: 9px 10px;
+    border: 1px solid #cccccc;
+    background: #ffffff;
+    font: inherit;
+}
+
+.formular {
+    display: flex;
+    flex-direction: column;   /* políčka pod sebou */
+    gap: 14px;
+    max-width: 560px;
+}
+
+.formular.uzky {
+    max-width: 380px;
+}
+
+.formular label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9rem;
+}
+
+.formular label.volba {
+    flex-direction: row;      /* přepínač a text vedle sebe */
+    align-items: center;
+    gap: 8px;
+}
+
+fieldset {
+    border: 1px solid var(--linka);
+}
+
+/* Filtr nad katalogem: všechno v jednom řádku */
+.filtr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--linka);
+}
+
+.filtr label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    color: var(--sedy-text);
+}
+
+.do-kosiku, .radek-formular {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.do-kosiku input, .radek-formular input {
+    width: 70px;
+}
+
+/* ---------- FOTKY PRODUKTŮ ---------- */
+.foto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;      /* vždycky čtverec */
+    object-fit: cover;        /* fotka se ořízne, nedeformuje se */
+}
+
+.foto-mala {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    vertical-align: middle;
+}
+
+/* Úvodní stránka a podobné produkty: jen fotky, hodně místa kolem */
+.mrizka-foto {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 40px;
+}
+
+.mrizka-foto a:hover .foto {
+    opacity: 0.85;
+}
+
+/* Katalog: fotka, pod ní název a cena */
+.karty {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 40px 28px;
+    margin-top: 24px;
+}
+
+.karta-produkt {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.karta-produkt .foto {
+    margin-bottom: 8px;
+}
+
+.karta-produkt:hover .nazev {
+    text-decoration: underline;
+}
+
+.karta {
+    padding: 16px;
+    border: 1px solid var(--linka);
+}
+
+.cena {
+    font-weight: bold;
+}
+
+.cena-velka {
+    font-size: 1.5rem;
+    font-weight: normal;
+    margin: 0 0 8px;
+}
+
+.skladem { color: var(--zelena); }
+.vyprodano { color: var(--cervena); font-size: 0.9rem; }
+
+.produkt-v-radku {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stitek-stav {
+    padding: 2px 8px;
+    background: var(--svetla);
+    font-size: 0.9rem;
+}
+
+/* ---------- DETAIL PRODUKTU ---------- */
+.drobecky {
+    margin: 0 0 20px;
+    font-size: 0.85rem;
+    color: var(--sedy-text);
+}
+
+.drobecky a {
+    color: var(--sedy-text);
+}
+
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;   /* fotka vlevo, informace vpravo */
+    gap: 48px;
+    margin-bottom: 48px;
+}
+
+.detail-info h2 {
+    padding-top: 16px;
+    border-top: 1px solid var(--linka);
+}
+
+.parametry th {
+    width: 40%;
+    font-weight: normal;
+    color: var(--sedy-text);
+}
+
+.doprava-seznam {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* ---------- TABULKY ---------- */
+table {
+    width: 100%;
+    margin: 10px 0;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--linka);
+    text-align: left;
+    vertical-align: middle;
+}
+
+tr.soucet th {
+    border-bottom: 0;
+    font-size: 1.05rem;
+}
+
+/* ---------- KROKY (jednoduchý diagram z HTML) ---------- */
+.kroky {
+    margin: 12px 0;
+    line-height: 2.6;
+}
+
+.krok {
+    padding: 6px 12px;
+    border: 1px solid var(--text);
+    white-space: nowrap;
+}
+
+/* ---------- OBRÁZEK ER DIAGRAMU ---------- */
+.diagram {
+    max-width: 100%;          /* obrázek nikdy nebude širší než stránka */
+    height: auto;
+    border: 1px solid var(--linka);
+}
+
+/* ---------- ADMINISTRACE ---------- */
+.admin-menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    margin-bottom: 24px;
+    padding: 10px 14px;
+    background: var(--svetla);
+}
+
+/* Tři čísla vedle sebe (objednávky, tržby, průměr) */
+.souhrn {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.cislo-velke {
+    margin: 0;
+    font-size: 1.7rem;
+}
+
+/* Statistiky ve dvou sloupcích (na mobilu pod sebou) */
+.dva-sloupce {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 0 32px;
+}
+
+/* Jednoduchý sloupcový graf: šířka sloupce se nastaví v šabloně */
+.graf {
+    width: 40%;
+}
+
+.sloupec {
+    display: block;
+    height: 10px;
+    background: var(--hlavni);
+}
+
+.tabulka-admin .akce {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.skryty {
+    opacity: 0.5;             /* skrytý produkt je bledší */
+}
+
+.tlacitko-smazat {
+    padding: 6px 12px;
+    background: var(--cervena);
+}
+
+.filtr-stavy a {
+    margin-right: 10px;
+}
+
+.filtr-stavy a.aktivni {
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ---------- MOBIL (úzká obrazovka) ---------- */
+@media (max-width: 700px) {
+    .hlavicka {
+        padding: 14px 16px;
+    }
+    .menu-ucet {
+        margin-left: 0;
+    }
+    .obsah {
+        padding: 20px 16px 48px;
+    }
+    .detail {
+        grid-template-columns: 1fr;   /* fotka a informace pod sebou */
+        gap: 24px;
+    }
+    .mrizka-foto {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+    .karty {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 16px;
+    }
+    /* tabulka košíku se dá na mobilu posouvat do strany */
+    .tabulka-kosik {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* ---------- DIAGRAMY NA STRÁNCE O PROJEKTU ---------- */
+.diagramy {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.diagramy figure {
+    margin: 0;
+    padding: 10px;
+    border: 1px solid var(--linka);
+}
+
+.diagramy img {
+    width: 100%;
+    height: auto;
+}
+
+.diagramy figcaption {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: var(--sedy-text);
+    text-align: center;
+}
