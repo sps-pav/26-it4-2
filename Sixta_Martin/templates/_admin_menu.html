@@ -1,0 +1,7 @@
+{# Menu administrace – vkládá se na začátek každé admin stránky #}
+<nav class="admin-menu">
+    <strong>Administrace:</strong>
+    <a href="{{ url_for('admin_prehled') }}">Přehled a statistiky</a>
+    <a href="{{ url_for('admin_produkty') }}">Produkty</a>
+    <a href="{{ url_for('admin_objednavky') }}">Objednávky</a>
+</nav>

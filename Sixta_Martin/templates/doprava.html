@@ -1,0 +1,36 @@
+{% extends "zaklad.html" %}
+{% block nazev %}Doprava a platba{% endblock %}
+
+{% block obsah %}
+<h1>Doprava a platba</h1>
+<p class="upozorneni">
+    Hebká je školní projekt. Nic se doopravdy neplatí ani neposílá.
+</p>
+
+<h2>Doprava</h2>
+{# Způsoby dopravy se čtou z databáze (tabulka zpusob_dopravy) #}
+<table>
+    <tr><th>Způsob</th><th>Cena</th></tr>
+    {% for d in zpusoby_dopravy %}
+    <tr>
+        <td>{{ d.nazev }}</td>
+        <td>{% if d.cena_kc == 0 %}zdarma{% else %}{{ d.cena_kc }} Kč{% endif %}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Platba</h2>
+<table>
+    <tr><th>Způsob</th><th>Jak to probíhá</th></tr>
+    <tr><td>Dobírka</td><td>Zaplatíš až při převzetí balíku.</td></tr>
+    <tr><td>Bankovní převod</td><td>Po objednání pošleš peníze, pak balík odešleme.</td></tr>
+</table>
+
+<h2>Co se děje s objednávkou</h2>
+<div class="kroky">
+    <span class="krok">nová</span> →
+    <span class="krok">zaplacená</span> →
+    <span class="krok">odeslaná</span>
+</div>
+<p>Objednávku jde také <strong>zrušit</strong>. Zboží se pak vrátí zpátky na sklad.</p>
+{% endblock %}

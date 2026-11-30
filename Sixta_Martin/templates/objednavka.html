@@ -1,0 +1,37 @@
+{% extends "zaklad.html" %}
+{% block nazev %}Objednávka č. {{ objednavka.objednavka_id }}{% endblock %}
+
+{% block obsah %}
+<p class="drobecky"><a href="{{ url_for('moje_objednavky') }}">← Moje objednávky</a></p>
+<h1>Objednávka č. {{ objednavka.objednavka_id }}</h1>
+
+{# Údaje jsou z pohledu v_objednavka_prehled (schema.sql) #}
+<table>
+    <tr><th>Stav</th><td><span class="stitek-stav">{{ objednavka.stav }}</span></td></tr>
+    <tr><th>Vytvořeno</th><td>{{ objednavka.vytvoreno }}</td></tr>
+    <tr><th>Doprava</th><td>{{ objednavka.doprava }}</td></tr>
+    <tr><th>Platba</th><td>{% if objednavka.platba == "dobirka" %}dobírka{% else %}bankovní převod{% endif %}</td></tr>
+    <tr><th>Adresa</th><td>{{ objednavka.adresa }}</td></tr>
+</table>
+
+<h2>Položky</h2>
+<table>
+    <tr><th>Produkt</th><th>Počet</th><th>Cena za kus</th><th>Celkem</th></tr>
+    {% for p in polozky %}
+    <tr>
+        <td>
+            <span class="produkt-v-radku">
+                <img class="foto-mala" src="{{ url_for('static', filename='obrazky/' + p.obrazek) }}" alt="">
+                {{ p.nazev }}
+            </span>
+        </td>
+        <td>{{ p.mnozstvi }} ks</td>
+        <td>{{ p.cena_za_kus_kc }} Kč</td>
+        <td>{{ p.celkem_kc }} Kč</td>
+    </tr>
+    {% endfor %}
+    <tr><th colspan="3">Zboží</th><td>{{ objednavka.cena_zbozi_kc }} Kč</td></tr>
+    <tr><th colspan="3">Doprava</th><td>{{ objednavka.cena_dopravy_kc }} Kč</td></tr>
+    <tr class="soucet"><th colspan="3">Celkem</th><th>{{ objednavka.celkem_kc }} Kč</th></tr>
+</table>
+{% endblock %}

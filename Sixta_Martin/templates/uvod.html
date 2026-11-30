@@ -1,0 +1,13 @@
+{% extends "zaklad.html" %}
+{% block nazev %}Úvod{% endblock %}
+
+{% block obsah %}
+{# Úvodní stránka: jen fotky produktů, žádný text. Klik na fotku = detail produktu. #}
+<div class="mrizka-foto">
+    {% for produkt in produkty %}
+    <a href="{{ url_for('detail_produktu', produkt_id=produkt.id) }}" title="{{ produkt.nazev }}">
+        <img class="foto" src="{{ url_for('static', filename='obrazky/' + produkt.obrazek) }}" alt="{{ produkt.nazev }}">
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

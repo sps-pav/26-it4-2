@@ -1,0 +1,63 @@
+{% extends "zaklad.html" %}
+{% block nazev %}{{ produkt.nazev }}{% endblock %}
+
+{% block obsah %}
+<p class="drobecky"><a href="{{ url_for('katalog') }}">← Katalog</a></p>
+
+<div class="detail">
+    <img class="foto" src="{{ url_for('static', filename='obrazky/' + produkt.obrazek) }}" alt="{{ produkt.nazev }}">
+
+    <div class="detail-info">
+        <h1>{{ produkt.nazev }}</h1>
+        <p class="cena cena-velka">{{ produkt.cena_kc }} Kč</p>
+
+        {% if produkt.sklad > 0 %}
+            <p class="skladem">Skladem ({{ produkt.sklad }} ks)</p>
+            {# Formulář pošle číslo produktu a počet kusů na adresu /kosik/pridat #}
+            <form class="do-kosiku" method="post" action="{{ url_for('kosik_pridat') }}">
+                <input type="hidden" name="produkt_id" value="{{ produkt.id }}">
+                <input type="number" name="mnozstvi" value="1" min="1" max="{{ produkt.sklad }}">
+                <button type="submit">Do košíku</button>
+            </form>
+        {% else %}
+            <p class="vyprodano">Vyprodáno</p>
+        {% endif %}
+
+        <h2>Popis</h2>
+        <p>{{ produkt.popis }}</p>
+
+        <h2>Parametry</h2>
+        <table class="parametry">
+            <tr><th>Objem</th><td>{{ produkt.objem_ml }} ml</td></tr>
+            <tr><th>Hlavní složka</th><td>{{ produkt.hlavni_slozka }}</td></tr>
+            <tr><th>Kdy používat</th><td>{{ produkt.pouziti }}</td></tr>
+            <tr>
+                <th>Kategorie</th>
+                <td>
+                    {% for k in kategorie %}
+                        <a href="{{ url_for('katalog', kategorie=k.id) }}">{{ k.nazev }}</a>
+                    {% endfor %}
+                </td>
+            </tr>
+        </table>
+
+        <h2>Doprava</h2>
+        <ul class="doprava-seznam">
+            {% for d in zpusoby_dopravy %}
+            <li>{{ d.nazev }}: {% if d.cena_kc == 0 %}zdarma{% else %}{{ d.cena_kc }} Kč{% endif %}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+{% if podobne %}
+<h2>Podobné produkty</h2>
+<div class="mrizka-foto">
+    {% for p in podobne %}
+    <a href="{{ url_for('detail_produktu', produkt_id=p.id) }}" title="{{ p.nazev }}">
+        <img class="foto" src="{{ url_for('static', filename='obrazky/' + p.obrazek) }}" alt="{{ p.nazev }}">
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

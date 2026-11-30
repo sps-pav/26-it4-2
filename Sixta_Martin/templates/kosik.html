@@ -1,0 +1,49 @@
+{% extends "zaklad.html" %}
+{% block nazev %}Košík{% endblock %}
+
+{% block obsah %}
+<h1>Košík</h1>
+
+{% if not polozky %}
+    <p>Košík je prázdný.</p>
+    <p><a class="tlacitko" href="{{ url_for('katalog') }}">Do katalogu</a></p>
+{% else %}
+    <table class="tabulka-kosik">
+        <tr><th>Produkt</th><th>Cena za kus</th><th>Počet kusů</th><th>Celkem</th><th></th></tr>
+
+        {# p.produkt = řádek z databáze, p.mnozstvi = kolik kusů, p.cena = cena za všechny kusy #}
+        {% for p in polozky %}
+        <tr>
+            <td>
+                <a class="produkt-v-radku" href="{{ url_for('detail_produktu', produkt_id=p.produkt.id) }}">
+                    <img class="foto-mala" src="{{ url_for('static', filename='obrazky/' + p.produkt.obrazek) }}" alt="">
+                    {{ p.produkt.nazev }}
+                </a>
+            </td>
+            <td>{{ p.produkt.cena_kc }} Kč</td>
+            <td>
+                <form class="radek-formular" method="post" action="{{ url_for('kosik_zmenit') }}">
+                    <input type="hidden" name="produkt_id" value="{{ p.produkt.id }}">
+                    <input type="number" name="mnozstvi" value="{{ p.mnozstvi }}" min="1" max="{{ p.produkt.sklad }}">
+                    <button type="submit" class="tlacitko-svetle">Změnit</button>
+                </form>
+            </td>
+            <td>{{ p.cena }} Kč</td>
+            <td>
+                <form method="post" action="{{ url_for('kosik_odebrat') }}">
+                    <input type="hidden" name="produkt_id" value="{{ p.produkt.id }}">
+                    <button type="submit" class="tlacitko-svetle">Odebrat</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+        <tr class="soucet"><th colspan="3">Celkem</th><th colspan="2">{{ celkem }} Kč</th></tr>
+    </table>
+
+    <p class="tlacitka">
+        <a href="{{ url_for('katalog') }}">← Pokračovat v nákupu</a>
+        <a class="tlacitko" href="{{ url_for('objednat') }}">Objednat</a>
+    </p>
+{% endif %}
+{% endblock %}

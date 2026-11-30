@@ -1,0 +1,35 @@
+{% extends "zaklad.html" %}
+{% block nazev %}Produkty – administrace{% endblock %}
+
+{% block obsah %}
+{% include "_admin_menu.html" %}
+<h1>Produkty</h1>
+<p><a class="tlacitko" href="{{ url_for('admin_novy_produkt') }}">+ Přidat produkt</a></p>
+
+<table class="tabulka-admin">
+    <tr><th>Produkt</th><th>Cena</th><th>Sklad</th><th>Stav</th><th></th></tr>
+    {% for p in produkty %}
+    <tr {% if p.je_aktivni == 0 %}class="skryty"{% endif %}>
+        <td>
+            <span class="produkt-v-radku">
+                <img class="foto-mala" src="{{ url_for('static', filename='obrazky/' + p.obrazek) }}" alt="">
+                {{ p.nazev }}
+            </span>
+        </td>
+        <td>{{ p.cena_kc }} Kč</td>
+        <td>{{ p.sklad }} ks</td>
+        <td>{% if p.je_aktivni == 1 %}v nabídce{% else %}skrytý{% endif %}</td>
+        <td class="akce">
+            <a class="tlacitko tlacitko-svetle" href="{{ url_for('admin_upravit_produkt', produkt_id=p.id) }}">Upravit</a>
+            <form method="post" action="{{ url_for('admin_prepnout_viditelnost', produkt_id=p.id) }}">
+                <button type="submit" class="tlacitko-svetle">{% if p.je_aktivni == 1 %}Skrýt{% else %}Zobrazit{% endif %}</button>
+            </form>
+            <form method="post" action="{{ url_for('admin_smazat_produkt', produkt_id=p.id) }}">
+                <button type="submit" class="tlacitko-smazat">Smazat</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<p class="poznamka">Produkt, který už někdo koupil, smazat nejde (ON DELETE RESTRICT). Dá se jen skrýt.</p>
+{% endblock %}

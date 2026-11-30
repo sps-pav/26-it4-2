@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+{#
+    ZÁKLAD VŠECH STRÁNEK
+    Hlavička, menu, zprávy a patička jsou tady jen jednou.
+    Ostatní šablony začínají řádkem {% extends "zaklad.html" %}
+    a doplňují jen dva bloky:
+        {% block nazev %}  … text v záložce prohlížeče
+        {% block obsah %}  … obsah stránky
+#}
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block nazev %}{% endblock %} | Hebká</title>
+    {# url_for('static', ...) najde soubor ve složce static/ #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styl.css') }}">
+</head>
+<body>
+
+    <header class="hlavicka">
+        <a class="logo" href="{{ url_for('uvod') }}">Hebká</a>
+
+        {# Hlavní menu. url_for('katalog') = adresa funkce katalog() v app.py #}
+        <nav class="menu">
+            <a href="{{ url_for('uvod') }}">Úvod</a>
+            <a href="{{ url_for('katalog') }}">Katalog</a>
+            <a href="{{ url_for('doprava') }}">Doprava a platba</a>
+            <a href="{{ url_for('o_projektu') }}">O projektu</a>
+        </nav>
+
+        {# Pravá část: košík a účet. Proměnná "session" je ve šabloně dostupná sama. #}
+        <nav class="menu menu-ucet">
+            {# |sum sečte počty kusů v košíku #}
+            <a href="{{ url_for('kosik') }}">Košík ({{ session.get('kosik', {}).values()|sum }})</a>
+            {% if session.get('je_admin') == 1 %}
+                <a href="{{ url_for('admin_prehled') }}">Administrace</a>
+            {% endif %}
+            {% if session.get('uzivatel_id') %}
+                <a href="{{ url_for('moje_objednavky') }}">Moje objednávky</a>
+                <span>{{ session.get('jmeno') }}</span>
+                <a href="{{ url_for('odhlaseni') }}">Odhlásit</a>
+            {% else %}
+                <a href="{{ url_for('prihlaseni') }}">Přihlásit</a>
+                <a href="{{ url_for('registrace') }}">Registrace</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="obsah">
+        {# Zprávy pro uživatele z funkce flash() v app.py: zelená = povedlo se, červená = chyba #}
+        {% for typ, zprava in get_flashed_messages(with_categories=true) %}
+            <p class="zprava zprava-{{ typ }}">{{ zprava }}</p>
+        {% endfor %}
+
+        {% block obsah %}{% endblock %}
+    </main>
+
+    <footer class="paticka">
+        Hebká · školní projekt Martin Sixta, IT4, 2026/27 · nic se doopravdy neprodává
+    </footer>
+
+</body>
+</html>

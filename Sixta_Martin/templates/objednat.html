@@ -1,0 +1,38 @@
+{% extends "zaklad.html" %}
+{% block nazev %}Objednávka{% endblock %}
+
+{% block obsah %}
+<h1>Dokončení objednávky</h1>
+
+<table>
+    {% for p in polozky %}
+    <tr><td>{{ p.produkt.nazev }}</td><td>{{ p.mnozstvi }} ks</td><td>{{ p.cena }} Kč</td></tr>
+    {% endfor %}
+    <tr class="soucet"><th colspan="2">Celkem za zboží</th><th>{{ celkem }} Kč</th></tr>
+</table>
+<p class="poznamka">K ceně se připočítá doprava.</p>
+
+<form class="formular" method="post">
+    <label>Doručovací adresa (jméno, ulice, PSČ, město)
+        <textarea name="adresa" rows="3" required></textarea>
+    </label>
+
+    <fieldset>
+        <legend>Doprava</legend>
+        {% for d in zpusoby_dopravy %}
+        <label class="volba">
+            <input type="radio" name="doprava_id" value="{{ d.id }}" required>
+            {{ d.nazev }} ({% if d.cena_kc == 0 %}zdarma{% else %}{{ d.cena_kc }} Kč{% endif %})
+        </label>
+        {% endfor %}
+    </fieldset>
+
+    <fieldset>
+        <legend>Platba (jen naoko, nic se neplatí)</legend>
+        <label class="volba"><input type="radio" name="platba" value="dobirka" required> dobírka</label>
+        <label class="volba"><input type="radio" name="platba" value="prevod" required> bankovní převod</label>
+    </fieldset>
+
+    <button type="submit">Závazně objednat</button>
+</form>
+{% endblock %}

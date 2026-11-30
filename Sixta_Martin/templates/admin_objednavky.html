@@ -1,0 +1,36 @@
+{% extends "zaklad.html" %}
+{% block nazev %}Objednávky – administrace{% endblock %}
+
+{% block obsah %}
+{% include "_admin_menu.html" %}
+<h1>Objednávky</h1>
+
+<table class="tabulka-admin">
+    <tr><th>Číslo</th><th>Vytvořeno</th><th>Zákazník</th><th>Celkem</th><th>Stav</th><th>Změnit stav</th></tr>
+    {% for o in objednavky %}
+    <tr>
+        <td>č. {{ o.objednavka_id }}</td>
+        <td>{{ o.vytvoreno }}</td>
+        <td>{{ o.zakaznik }}</td>
+        <td>{{ o.celkem_kc }} Kč</td>
+        <td><span class="stitek-stav">{{ o.stav }}</span></td>
+        <td>
+            {# V nabídce jsou jen povolené změny (POVOLENE_ZMENY_STAVU v databaze.py) #}
+            {% if povolene_zmeny[o.stav_id] %}
+            <form class="radek-formular" method="post" action="{{ url_for('admin_zmenit_stav', objednavka_id=o.objednavka_id) }}">
+                <select name="stav_id">
+                    {% for s in povolene_zmeny[o.stav_id] %}
+                    <option value="{{ s }}">{{ stavy[s] }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="tlacitko-svetle">Změnit</button>
+            </form>
+            {% else %}
+            <span class="poznamka">konečný stav</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<p class="poznamka">Při zrušení se zboží vrátí na sklad.</p>
+{% endblock %}

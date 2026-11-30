@@ -1,0 +1,51 @@
+{% extends "zaklad.html" %}
+{% block nazev %}Katalog{% endblock %}
+
+{% block obsah %}
+<h1>Katalog</h1>
+
+{# Filtr. method="get" = vybrané hodnoty se dají do adresy: /katalog?kategorie=2&hledat=krém #}
+<form class="filtr" method="get">
+    <label>Kategorie
+        <select name="kategorie">
+            <option value="">Všechny</option>
+            {% for k in kategorie %}
+            <option value="{{ k.id }}" {% if k.id == kategorie_id %}selected{% endif %}>{{ k.nazev }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Hledat
+        <input type="search" name="hledat" value="{{ hledat }}" placeholder="např. sérum">
+    </label>
+
+    <label>Řadit
+        <select name="razeni">
+            <option value="nazev" {% if razeni == "nazev" %}selected{% endif %}>podle názvu</option>
+            <option value="nejlevnejsi" {% if razeni == "nejlevnejsi" %}selected{% endif %}>od nejlevnějšího</option>
+            <option value="nejdrazsi" {% if razeni == "nejdrazsi" %}selected{% endif %}>od nejdražšího</option>
+        </select>
+    </label>
+
+    <button type="submit">Filtrovat</button>
+    <a href="{{ url_for('katalog') }}">Zrušit filtr</a>
+</form>
+
+<p>Nalezeno produktů: {{ produkty|length }}</p>
+
+{# Pro každý produkt jedna karta: fotka, název, cena #}
+<div class="karty">
+    {% for produkt in produkty %}
+    <a class="karta-produkt" href="{{ url_for('detail_produktu', produkt_id=produkt.id) }}">
+        <img class="foto" src="{{ url_for('static', filename='obrazky/' + produkt.obrazek) }}" alt="{{ produkt.nazev }}">
+        <span class="nazev">{{ produkt.nazev }}</span>
+        <span class="cena">{{ produkt.cena_kc }} Kč</span>
+        {% if produkt.sklad == 0 %}
+            <span class="vyprodano">Vyprodáno</span>
+        {% endif %}
+    </a>
+    {% else %}
+        <p>Nic jsme nenašli.</p>
+    {% endfor %}
+</div>
+{% endblock %}

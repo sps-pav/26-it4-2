@@ -1,0 +1,52 @@
+{% extends "zaklad.html" %}
+{% block nazev %}Produkt – administrace{% endblock %}
+
+{% block obsah %}
+{% include "_admin_menu.html" %}
+<p><a href="{{ url_for('admin_produkty') }}">← Zpět na produkty</a></p>
+<h1>{% if produkt.nazev %}{{ produkt.nazev }}{% else %}Nový produkt{% endif %}</h1>
+
+{# Stejný formulář pro nový i upravovaný produkt. Políčka se předvyplní z "produkt". #}
+<form class="formular" method="post">
+    <label>Název <input type="text" name="nazev" value="{{ produkt.nazev }}" required></label>
+    <label>Popis <textarea name="popis" rows="3">{{ produkt.popis }}</textarea></label>
+    <label>Cena (Kč) <input type="number" name="cena_kc" value="{{ produkt.cena_kc }}" min="0" max="1000000" required></label>
+    <label>Sklad (ks) <input type="number" name="sklad" value="{{ produkt.sklad }}" min="0" max="100000" required></label>
+    <label>Objem (ml) <input type="number" name="objem_ml" value="{{ produkt.objem_ml }}" min="1" max="10000" required></label>
+    <label>Hlavní složka <input type="text" name="hlavni_slozka" value="{{ produkt.hlavni_slozka }}"></label>
+
+    <label>Kdy používat
+        <select name="pouziti">
+            {% for moznost in pouziti %}
+            <option {% if produkt.pouziti == moznost %}selected{% endif %}>{{ moznost }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    {# Obrázky = soubory ve složce static/obrazky. Novou fotku tam stačí nahrát. #}
+    <label>Obrázek
+        <select name="obrazek">
+            {% for soubor in obrazky %}
+            <option {% if produkt.obrazek == soubor %}selected{% endif %}>{{ soubor }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <fieldset>
+        <legend>Kategorie</legend>
+        {% for k in kategorie %}
+        <label class="volba">
+            <input type="checkbox" name="kategorie" value="{{ k.id }}" {% if k.id in vybrane_kategorie %}checked{% endif %}>
+            {{ k.nazev }}
+        </label>
+        {% endfor %}
+    </fieldset>
+
+    <label class="volba">
+        <input type="checkbox" name="je_aktivni" value="1" {% if produkt.je_aktivni == 1 %}checked{% endif %}>
+        Zobrazovat v obchodě
+    </label>
+
+    <button type="submit">Uložit</button>
+</form>
+{% endblock %}

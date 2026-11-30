@@ -1,0 +1,34 @@
+{% extends "zaklad.html" %}
+{% block nazev %}Administrace{% endblock %}
+
+{% block obsah %}
+{% include "_admin_menu.html" %}
+<h1>Přehled obchodu</h1>
+
+{# Souhrn (bez zrušených objednávek). "or 0" = když ještě nic není, ukáže 0 #}
+<div class="souhrn">
+    <div class="karta"><p class="info">Objednávek</p><p class="cislo-velke">{{ souhrn.pocet }}</p></div>
+    <div class="karta"><p class="info">Tržby celkem</p><p class="cislo-velke">{{ souhrn.trzby or 0 }} Kč</p></div>
+    <div class="karta"><p class="info">Průměrná objednávka</p><p class="cislo-velke">{{ (souhrn.prumer or 0)|int }} Kč</p></div>
+</div>
+
+<div class="dva-sloupce">
+    <section>
+        <h2>Tržby podle kategorie</h2>
+        <table>
+            {% for r in trzby_kategorie %}
+            <tr><td>{{ r.nazev }}</td><td>{{ r.trzba }} Kč</td></tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <section>
+        <h2>Nejprodávanější produkty</h2>
+        <table>
+            {% for r in nejprodavanejsi %}
+            <tr><td>{{ r.nazev }}</td><td>{{ r.kusu }} ks</td></tr>
+            {% endfor %}
+        </table>
+    </section>
+</div>
+{% endblock %}

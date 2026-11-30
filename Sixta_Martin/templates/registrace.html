@@ -1,0 +1,18 @@
+{% extends "zaklad.html" %}
+{% block nazev %}Registrace{% endblock %}
+
+{% block obsah %}
+<h1>Registrace</h1>
+
+{# method="post" = data se pošlou funkci registrace() v app.py #}
+<form class="formular uzky" method="post">
+    <label>Jméno <input type="text" name="jmeno" required></label>
+    <label>Příjmení <input type="text" name="prijmeni" required></label>
+    <label>E-mail <input type="email" name="email" required></label>
+    <label>Heslo (aspoň 6 znaků) <input type="password" name="heslo" required></label>
+    <label>Heslo znovu <input type="password" name="heslo2" required></label>
+    <button type="submit">Zaregistrovat</button>
+</form>
+
+<p>Už máš účet? <a href="{{ url_for('prihlaseni') }}">Přihlas se</a>.</p>
+{% endblock %}

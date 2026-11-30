@@ -1,0 +1,12 @@
+{% extends "zaklad.html" %}
+{% block nazev %}{{ nadpis }}{% endblock %}
+
+{% block obsah %}
+{#
+    Chybová stránka. Nadpis a text posílají funkce @app.errorhandler v app.py:
+    404 = stránka neexistuje, 403 = sem nemáš přístup, 500 = chyba na serveru
+#}
+<h1>{{ nadpis }}</h1>
+<p class="perex">{{ text }}</p>
+<p><a class="tlacitko" href="{{ url_for('katalog') }}">Zpět do katalogu</a></p>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "zaklad.html" %}
+{% block nazev %}Moje objednávky{% endblock %}
+
+{% block obsah %}
+<h1>Moje objednávky</h1>
+
+{% if not objednavky %}
+    <p>Zatím nemáš žádnou objednávku.</p>
+{% else %}
+    <table>
+        <tr><th>Číslo</th><th>Vytvořeno</th><th>Stav</th><th>Kusů</th><th>Celkem</th></tr>
+        {% for o in objednavky %}
+        <tr>
+            <td><a href="{{ url_for('detail_objednavky', objednavka_id=o.objednavka_id) }}">č. {{ o.objednavka_id }}</a></td>
+            <td>{{ o.vytvoreno }}</td>
+            <td><span class="stitek-stav">{{ o.stav }}</span></td>
+            <td>{{ o.pocet_kusu }}</td>
+            <td>{{ o.celkem_kc }} Kč</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "zaklad.html" %}
+{% block nazev %}O projektu{% endblock %}
+
+{% block obsah %}
+<h1>O projektu</h1>
+
+<h2>Autor</h2>
+<p>
+    <strong>Martin Sixta</strong>, třída IT4, školní rok 2026/27.<br>
+    Maturitní projekt z programování, varianta B (e-shop + databáze).
+</p>
+
+<h2>Technologie</h2>
+<table>
+    <tr><th>Server</th><td>Python 3 + Flask</td></tr>
+    <tr><th>Stránky</th><td>HTML šablony (Jinja) a jeden vlastní CSS soubor</td></tr>
+    <tr><th>Databáze</th><td>SQLite, SQL dotazy psané ručně, parametrizované</td></tr>
+    <tr><th>Hesla</th><td>uložená jen jako hash (pbkdf2:sha256 se solí)</td></tr>
+</table>
+
+<h2>Jak to funguje</h2>
+<div class="kroky">
+    <span class="krok">Prohlížeč</span> ⇄
+    <span class="krok">app.py (Flask)</span> ⇄
+    <span class="krok">databaze.py</span> ⇄
+    <span class="krok">Databáze SQLite</span>
+</div>
+<p>
+    Prohlížeč si řekne o stránku → <code>app.py</code> si přes <code>databaze.py</code> vezme data →
+    vloží je do HTML šablony → hotovou stránku pošle zpátky.
+</p>
+
+<h2>Datové toky</h2>
+<p>Kdo s webem pracuje, jaká data kam tečou a kde se ukládají. Podrobně v <code>docs/navrh.md</code>.</p>
+<img class="diagram" src="{{ url_for('static', filename='datovy_tok.svg') }}" alt="Datové toky">
+
+<h2>ER diagram databáze</h2>
+<p>8 tabulek, 2 vztahy M:N. Podrobný popis je v souboru <code>databaze/er_diagram.md</code>.</p>
+<img class="diagram" src="{{ url_for('static', filename='er_diagram.svg') }}" alt="ER diagram databáze">
+
+<h2>Vývojové diagramy</h2>
+<p>Tři hlavní mechaniky obchodu. Popis je v <code>docs/diagramy.md</code>.</p>
+<div class="diagramy">
+    <figure>
+        <img src="{{ url_for('static', filename='diagramy/kosik.svg') }}" alt="Přidání do košíku">
+        <figcaption>Přidání do košíku</figcaption>
+    </figure>
+    <figure>
+        <img src="{{ url_for('static', filename='diagramy/objednavka.svg') }}" alt="Vytvoření objednávky">
+        <figcaption>Vytvoření objednávky (transakce)</figcaption>
+    </figure>
+    <figure>
+        <img src="{{ url_for('static', filename='diagramy/stav_objednavky.svg') }}" alt="Změna stavu objednávky">
+        <figcaption>Změna stavu objednávky</figcaption>
+    </figure>
+</div>
+
+<h2>Stav projektu</h2>
+<ul>
+    <li>✅ 1. bod: téma, kostra webu s navigací, návrh databáze, ER diagram</li>
+    <li>✅ 2. bod: katalog z databáze (filtr, hledání, řazení), registrace a přihlášení, košík, objednávka v transakci</li>
+    <li>✅ 3. bod (část): administrace a 6 automatických testů</li>
+    <li>⏳ zbývá: kompletní dokumentace</li>
+</ul>
+{% endblock %}
