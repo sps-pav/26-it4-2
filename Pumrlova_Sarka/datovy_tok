@@ -1,1 +1,53 @@
+1. Spuštění hry v Pythonu
 
+Hráč spustí hru a zadá svůj nick.
+
+
+2. Inicializace hry
+
+Vytvoření herní relace, zahájení měření času a načtení příběhu, úkolů a inventáře.
+
+
+3. Hlavní herní smyčka
+Příběh
+
+Zobrazování textu a scén
+
+
+Úkoly
+
+Plnění a ukládání postupu
+
+
+Inventář
+
+Sbírání a používání předmětů
+
+
+NPC postavy
+
+Dialogy a interakce
+
+
+
+Během hraní se průběžně zaznamenává čas a aktualizuje herní stav.
+
+
+4. Pozastavení hry
+
+Při pauze se zastaví měření herního času. Po pokračování se čas opět spustí.
+
+
+5. Dokončení hry
+
+Výpočet celkového odehraného času a odeslání výsledků na server.
+
+
+6. Databáze
+
+Uložení nicku hráče, celkového času a výsledku hry.
+
+
+7. Webová stránka
+
+Načtení výsledků z databáze a zobrazení tabulky hráčů seřazené podle odehraného času.
