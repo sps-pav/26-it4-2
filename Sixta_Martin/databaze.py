@@ -15,10 +15,10 @@ Databáze je pak bere jen jako hodnoty, ne jako příkaz (ochrana proti SQL inje
 import os
 import sqlite3
 
-# Kde leží soubor s databází a SQL skripty
-SLOZKA = os.path.dirname(os.path.abspath(__file__))
-SOUBOR_DB = os.path.join(SLOZKA, "hebka.db")
-SLOZKA_SQL = os.path.join(SLOZKA, "databaze")
+# Kde co leží:
+SLOZKA = os.path.dirname(os.path.abspath(__file__))   # složka projektu (ta, kde je tenhle soubor)
+SOUBOR_DB = os.path.join(SLOZKA, "hebka.db")          # soubor s databází
+SLOZKA_SQL = os.path.join(SLOZKA, "databaze")         # složka se schema.sql a data.sql
 
 # Čísla stavů objednávky (stejná jako v tabulce stav_objednavky)
 STAV_NOVA = 1
@@ -70,9 +70,19 @@ def zapis(sql, hodnoty=[]):
 
 # =====================================================================
 #  TRANSAKCE
+#  Transakce = několik změn v databázi, které musí projít všechny, nebo žádná.
 #  Všechny tři funkce níž mají stejný vzor:
-#     BEGIN → několik příkazů → COMMIT (uložit všechno)
-#     když se cokoli pokazí → ROLLBACK (vrátit všechno zpět)
+#
+#     try:                    ← "zkus udělat tohle":
+#         BEGIN                  začátek transakce
+#         ... příkazy ...
+#         COMMIT                 všechno prošlo → ulož
+#     except:                 ← "když se cokoli pokazilo":
+#         ROLLBACK               vrať všechno zpátky, jako by se nic nestalo
+#         raise                  a pošli chybu dál, ať ji web ukáže uživateli
+#
+#  "raise ValueError(...)" = schválně vyvolám chybu s vlastní hláškou
+#  (třeba když není dost kusů na skladě).
 # =====================================================================
 
 def vytvor_objednavku(uzivatel_id, kosik, doprava_id, platba, adresa):
