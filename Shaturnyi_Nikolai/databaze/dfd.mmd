@@ -1,0 +1,41 @@
+flowchart LR
+    Zakaznik["Zákazník"]
+    Admin["Administrátor"]
+
+    P1(["1.0 Správa účtů"])
+    P2(["2.0 Katalog produktů"])
+    P3(["3.0 Konfigurátor PC"])
+    P4(["4.0 Nákupní košík"])
+    P5(["5.0 Zpracování objednávek"])
+
+    D1[("D1: Uživatelé a adresy")]
+    D2[("D2: Produkty a kategorie")]
+    D3[("D3: Konfigurace")]
+    D4[("D4: Košík")]
+    D5[("D5: Objednávky")]
+
+    Zakaznik <-->|"registrace, přihlášení, adresy"| P1
+    P1 <-->|"zápis / ověření účtu"| D1
+
+    Zakaznik -->|"dotazy a filtry"| P2
+    D2 -->|"seznam produktů a specs"| P2
+    P2 -->|"detail zboží a dostupnost"| Zakaznik
+    Admin -->|"přidání / úprava produktů a skladu"| P2
+    P2 -->|"uložení změn zboží"| D2
+
+    Zakaznik -->|"výběr komponent, název sestavy"| P3
+    D2 -->|"parametry dílů (specs)"| P3
+    P3 -->|"výsledek kompatibility (OK / varování / chyba)"| Zakaznik
+    P3 <-->|"uložení / načtení sestavy"| D3
+
+    Zakaznik -->|"vložení produktu / úprava ks"| P4
+    P3 -->|"přidání celé sestavy"| P4
+    P4 <-->|"aktualizace položek"| D4
+    P4 -->|"obsah košíku a cena"| Zakaznik
+
+    Zakaznik -->|"potvrzení objednávky, výběr adresy"| P5
+    D4 -->|"položky k objednání"| P5
+    P5 <-->|"kontrola a odečet zásob (stock)"| D2
+    P5 <-->|"zápis / čtení objednávek"| D5
+    P5 -->|"potvrzení a historie objednávek"| Zakaznik
+    Admin <-->|"přehled a změna stavu objednávky"| P5
