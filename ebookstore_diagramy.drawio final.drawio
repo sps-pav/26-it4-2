@@ -1,0 +1,278 @@
+<mxfile host="app.diagrams.net" pages="2">
+  <diagram name="ER diagram" id="er">
+    <mxGraphModel dx="2038" dy="1130" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_kategorie" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="kategorie" vertex="1">
+          <mxGeometry height="70" width="170" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a_kategorie_0" parent="e_kategorie" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK id" vertex="1">
+          <mxGeometry height="22" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_kategorie_1" parent="e_kategorie" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="nazev" vertex="1">
+          <mxGeometry height="22" width="170" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_autori" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="autori" vertex="1">
+          <mxGeometry height="92" width="170" x="40" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="a_autori_0" parent="e_autori" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK id" vertex="1">
+          <mxGeometry height="22" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_autori_1" parent="e_autori" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="jmeno" vertex="1">
+          <mxGeometry height="22" width="170" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="a_autori_2" parent="e_autori" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="prijmeni" vertex="1">
+          <mxGeometry height="22" width="170" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_knihy" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="knihy" vertex="1">
+          <mxGeometry height="136" width="170" x="300" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a_knihy_0" parent="e_knihy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK id" vertex="1">
+          <mxGeometry height="22" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_knihy_1" parent="e_knihy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="nazev" vertex="1">
+          <mxGeometry height="22" width="170" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="a_knihy_2" parent="e_knihy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="FK autor_id" vertex="1">
+          <mxGeometry height="22" width="170" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_knihy_3" parent="e_knihy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="FK kategorie_id" vertex="1">
+          <mxGeometry height="22" width="170" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="a_knihy_4" parent="e_knihy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="cena" vertex="1">
+          <mxGeometry height="22" width="170" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="e_knihy_formaty" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="knihy_formaty" vertex="1">
+          <mxGeometry height="70" width="170" x="560" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="a_knihy_formaty_0" parent="e_knihy_formaty" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK,FK kniha_id" vertex="1">
+          <mxGeometry height="22" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_knihy_formaty_1" parent="e_knihy_formaty" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK,FK format_id" vertex="1">
+          <mxGeometry height="22" width="170" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_formaty" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="formaty" vertex="1">
+          <mxGeometry height="70" width="170" x="820" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="a_formaty_0" parent="e_formaty" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK id" vertex="1">
+          <mxGeometry height="22" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_formaty_1" parent="e_formaty" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="nazev" vertex="1">
+          <mxGeometry height="22" width="170" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hodnoceni" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="hodnoceni" vertex="1">
+          <mxGeometry height="114" width="170" x="40" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="a_hodnoceni_0" parent="e_hodnoceni" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK id" vertex="1">
+          <mxGeometry height="22" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_hodnoceni_1" parent="e_hodnoceni" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="FK kniha_id" vertex="1">
+          <mxGeometry height="22" width="170" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="a_hodnoceni_2" parent="e_hodnoceni" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="FK zakaznik_id" vertex="1">
+          <mxGeometry height="22" width="170" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_hodnoceni_3" parent="e_hodnoceni" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="hvezdicky" vertex="1">
+          <mxGeometry height="22" width="170" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="e_kosik_polozky" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="kosik_polozky" vertex="1">
+          <mxGeometry height="92" width="170" x="300" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="a_kosik_polozky_0" parent="e_kosik_polozky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK,FK kosik_id" vertex="1">
+          <mxGeometry height="22" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_kosik_polozky_1" parent="e_kosik_polozky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK,FK kniha_id" vertex="1">
+          <mxGeometry height="22" width="170" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="a_kosik_polozky_2" parent="e_kosik_polozky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="mnozstvi" vertex="1">
+          <mxGeometry height="22" width="170" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_objednavky_polozky" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="objednavky_polozky" vertex="1">
+          <mxGeometry height="114" width="170" x="560" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="a_objednavky_polozky_0" parent="e_objednavky_polozky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK,FK objednavka_id" vertex="1">
+          <mxGeometry height="22" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_objednavky_polozky_1" parent="e_objednavky_polozky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK,FK kniha_id" vertex="1">
+          <mxGeometry height="22" width="170" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="a_objednavky_polozky_2" parent="e_objednavky_polozky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="mnozstvi" vertex="1">
+          <mxGeometry height="22" width="170" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_objednavky_polozky_3" parent="e_objednavky_polozky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="cena_za_kus" vertex="1">
+          <mxGeometry height="22" width="170" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="e_kosiky" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="kosiky" vertex="1">
+          <mxGeometry height="70" width="170" x="300" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="a_kosiky_0" parent="e_kosiky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK id" vertex="1">
+          <mxGeometry height="22" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_kosiky_1" parent="e_kosiky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="FK zakaznik_id" vertex="1">
+          <mxGeometry height="22" width="170" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_zakaznici" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="zakaznici" vertex="1">
+          <mxGeometry height="114" width="170" x="560" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="a_zakaznici_0" parent="e_zakaznici" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK id" vertex="1">
+          <mxGeometry height="22" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_zakaznici_1" parent="e_zakaznici" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="jmeno" vertex="1">
+          <mxGeometry height="22" width="170" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="a_zakaznici_2" parent="e_zakaznici" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="prijmeni" vertex="1">
+          <mxGeometry height="22" width="170" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_zakaznici_3" parent="e_zakaznici" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="email" vertex="1">
+          <mxGeometry height="22" width="170" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="e_objednavky" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="objednavky" vertex="1">
+          <mxGeometry height="114" width="170" x="820" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="a_objednavky_0" parent="e_objednavky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK id" vertex="1">
+          <mxGeometry height="22" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_objednavky_1" parent="e_objednavky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="FK zakaznik_id" vertex="1">
+          <mxGeometry height="22" width="170" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="a_objednavky_2" parent="e_objednavky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="stav" vertex="1">
+          <mxGeometry height="22" width="170" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_objednavky_3" parent="e_objednavky" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="celkem" vertex="1">
+          <mxGeometry height="22" width="170" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="e_platby" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="platby" vertex="1">
+          <mxGeometry height="114" width="170" x="820" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="a_platby_0" parent="e_platby" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;fontStyle=1;" value="PK id" vertex="1">
+          <mxGeometry height="22" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_platby_1" parent="e_platby" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="FK objednavka_id" vertex="1">
+          <mxGeometry height="22" width="170" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="a_platby_2" parent="e_platby" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="zpusob" vertex="1">
+          <mxGeometry height="22" width="170" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_platby_3" parent="e_platby" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;html=1;" value="castka" vertex="1">
+          <mxGeometry height="22" width="170" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" edge="1" parent="1" source="e_kategorie" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;" target="e_knihy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" edge="1" parent="1" source="e_autori" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;" target="e_knihy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" edge="1" parent="1" source="e_knihy" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;" target="e_knihy_formaty">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" edge="1" parent="1" source="e_formaty" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;" target="e_knihy_formaty">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" edge="1" parent="1" source="e_knihy" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;" target="e_kosik_polozky">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" edge="1" parent="1" source="e_kosiky" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;" target="e_kosik_polozky">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" edge="1" parent="1" source="e_zakaznici" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;" target="e_kosiky">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r7" edge="1" parent="1" source="e_knihy" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;" target="e_objednavky_polozky">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r8" edge="1" parent="1" source="e_objednavky" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;" target="e_objednavky_polozky">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r9" edge="1" parent="1" source="e_zakaznici" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;" target="e_objednavky">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r10" edge="1" parent="1" source="e_objednavky" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;" target="e_platby">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r11" edge="1" parent="1" source="e_knihy" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;" target="e_hodnoceni">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r99" edge="1" parent="1" source="e_zakaznici" style="edgeStyle=none;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="e_hodnoceni">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="645" y="620" />
+              <mxPoint x="125" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Datový tok (DFD)" id="dfd">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zak" value="Zákazník" style="rounded=0;fillColor=#f5f5f5;strokeColor=#666666;html=1;whiteSpace=wrap;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="120" height="430" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" value="P1 Katalog&amp;#xa;(hledání, filtry)" style="rounded=1;arcSize=20;fillColor=#e1d5e7;strokeColor=#9673a6;html=1;whiteSpace=wrap;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="40" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="P2 Košík&amp;#xa;(přidat, odebrat)" style="rounded=1;arcSize=20;fillColor=#e1d5e7;strokeColor=#9673a6;html=1;whiteSpace=wrap;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="130" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="P3 Objednávka&amp;#xa;(vytvoření a platba)" style="rounded=1;arcSize=20;fillColor=#e1d5e7;strokeColor=#9673a6;html=1;whiteSpace=wrap;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="220" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gw" value="Platební brána&amp;#xa;(karta, GoPay)" style="rounded=0;fillColor=#f5f5f5;strokeColor=#666666;html=1;whiteSpace=wrap;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="310" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="P4 Hodnocení&amp;#xa;(hvězdičky, komentář)" style="rounded=1;arcSize=20;fillColor=#e1d5e7;strokeColor=#9673a6;html=1;whiteSpace=wrap;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="410" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="D1 Knihy" style="shape=partialRectangle;left=0;right=0;fillColor=#d5e8d4;strokeColor=#82b366;html=1;whiteSpace=wrap;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="D2 Košík" style="shape=partialRectangle;left=0;right=0;fillColor=#d5e8d4;strokeColor=#82b366;html=1;whiteSpace=wrap;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="130" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" value="D3 Objednávky" style="shape=partialRectangle;left=0;right=0;fillColor=#d5e8d4;strokeColor=#82b366;html=1;whiteSpace=wrap;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="220" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" value="D4 Zákazníci" style="shape=partialRectangle;left=0;right=0;fillColor=#d5e8d4;strokeColor=#82b366;html=1;whiteSpace=wrap;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="310" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" value="D5 Hodnocení" style="shape=partialRectangle;left=0;right=0;fillColor=#d5e8d4;strokeColor=#82b366;html=1;whiteSpace=wrap;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="410" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="f0" style="endArrow=classic;html=1;strokeWidth=1.5;startArrow=classic;" edge="1" parent="1" source="zak" target="p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" style="endArrow=classic;html=1;strokeWidth=1.5;startArrow=classic;" edge="1" parent="1" source="zak" target="p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" style="endArrow=classic;html=1;strokeWidth=1.5;startArrow=classic;" edge="1" parent="1" source="zak" target="p3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" style="endArrow=classic;html=1;strokeWidth=1.5;startArrow=classic;" edge="1" parent="1" source="zak" target="p4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f10" style="endArrow=classic;html=1;strokeWidth=1.5;" edge="1" parent="1" source="d1" target="p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f11" style="endArrow=classic;html=1;strokeWidth=1.5;startArrow=classic;" edge="1" parent="1" source="p2" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f12" style="endArrow=classic;html=1;strokeWidth=1.5;" edge="1" parent="1" source="p3" target="d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13" style="endArrow=classic;html=1;strokeWidth=1.5;" edge="1" parent="1" source="d4" target="p3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f14" style="endArrow=classic;html=1;strokeWidth=1.5;startArrow=classic;" edge="1" parent="1" source="p3" target="gw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f15" style="endArrow=classic;html=1;strokeWidth=1.5;startArrow=classic;" edge="1" parent="1" source="p4" target="d5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
