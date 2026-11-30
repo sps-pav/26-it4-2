@@ -1,0 +1,21 @@
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram name="Datový tok SHIFT">
+    <mxGraphModel dx="1100" dy="800" grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="t" value="DATOVÝ TOK APLIKACE SHIFT" style="text;html=1;align=center;fontSize=24;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="330" y="30" width="500" height="50" as="geometry"/></mxCell>
+        <mxCell id="u" value="UŽIVATEL&lt;br&gt;Vybere filtr nebo zadá hledání" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="390" y="110" width="380" height="75" as="geometry"/></mxCell>
+        <mxCell id="f" value="FRONTEND&lt;br&gt;HTML, CSS, JavaScript&lt;br&gt;Odešle požadavek" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=16;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="390" y="245" width="380" height="85" as="geometry"/></mxCell>
+        <mxCell id="b" value="BACKEND – FLASK (PYTHON)&lt;br&gt;Zpracuje požadavek a připraví SQL dotaz" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="390" y="395" width="380" height="85" as="geometry"/></mxCell>
+        <mxCell id="d" value="DATABÁZE – SQLite (shift.db)&lt;br&gt;Produkty, výrobci, typy výfuků,&lt;br&gt;automobilky a kompatibility" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=16;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="390" y="560" width="380" height="115" as="geometry"/></mxCell>
+        <mxCell id="e1" value="Výběr / hledání" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="u" target="f"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="HTTP požadavek" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="f" target="b"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="SQL dotaz (např. SELECT)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="b" target="d"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="Výsledky z databáze" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="d" target="b"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="830" y="615"/><mxPoint x="830" y="438"/></Array></mxGeometry></mxCell>
+        <mxCell id="e5" value="Zpracovaná data / odpověď" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="b" target="f"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="340" y="438"/><mxPoint x="340" y="287"/></Array></mxGeometry></mxCell>
+        <mxCell id="e6" value="Zobrazení výsledků" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="f" target="u"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="820" y="287"/><mxPoint x="820" y="147"/></Array></mxGeometry></mxCell>
+        <mxCell id="n" value="Poznámka: Diagram znázorňuje zamýšlený tok při vyhledávání a filtrování produktů. Provozní propojení Flasku s databází je potřeba dokončit v aplikaci." style="text;html=1;align=left;whiteSpace=wrap;fontSize=11;fontColor=#666666;" vertex="1" parent="1"><mxGeometry x="170" y="720" width="830" height="40" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
