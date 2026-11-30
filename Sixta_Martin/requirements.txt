@@ -1,0 +1,3 @@
+# Knihovny, které projekt potřebuje. Nainstalují se příkazem:
+#   pip install -r requirements.txt
+flask

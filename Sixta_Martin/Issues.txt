@@ -1,0 +1,5 @@
+# Chyby nalezené při peer review
+# Formát: číslo. popis chyby – příčina (příjmení toho, kdo chybu našel)
+# Příklad: 1. Detail produktu ukazuje špatnou cenu – překlep v šabloně (Novák)
+# Commit:  git commit -m "Issue: detail produktu ukazuje špatnou cenu"
+
