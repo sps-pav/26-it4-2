@@ -1,0 +1,80 @@
+/* společný vzhled pro všechny stránky */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: white;
+}
+
+/* horní lišta s odkazy */
+nav {
+    background-color: #2e7d32;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffc800;
+}
+
+/* obsah uprostřed stránky */
+main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    color: #ffc800;
+}
+
+footer {
+    text-align: center;
+    color: gray;
+    padding: 20px;
+}
+
+/* formuláře (registrace, přihlášení) */
+form {
+    max-width: 320px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
+
+button {
+    margin-top: 16px;
+    padding: 10px 20px;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ffc800;
+    color: black;
+}
+
+/* zpráva po odeslání formuláře */
+.zprava {
+    color: #ffc800;
+    font-weight: bold;
+}
