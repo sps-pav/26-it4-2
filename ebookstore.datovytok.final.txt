@@ -1,0 +1,39 @@
+Slovní popis datového toku EbookStore
+
+Zákazník je jediná externí entita, která s e-shopem přímo komunikuje. Druhou externí entitou je platební brána (karta, GoPay). Data procházejí čtyřmi procesy a ukládají se do pěti úložišť, která odpovídají tabulkám v databázi.
+
+P1 Katalog
+
+Zákazník zadá hledaný název do vyhledávacího pole nebo klikne na filtr kategorie (Sci-fi, Romány, Business, Self-help). Proces načte data z úložiště D1 Knihy, tedy z tabulek knihy, autori a kategorie. Zákazníkovi vrátí seznam knih s názvem, autorem, cenou, případnou slevou a průměrným hodnocením. Do D1 se v tomto procesu nic nezapisuje, data se jen čtou.
+
+P2 Košík
+
+Když zákazník klikne na tlačítko košíku u knihy, proces uloží knihu a množství do úložiště D2 Košík (kosiky, kosik_polozky). Zákazník může množství měnit nebo položku odebrat a proces příslušný záznam upraví nebo smaže. Při zobrazení košíku proces data z D2 přečte, dopočítá mezisoučty a celkovou cenu (u vás 518 Kč) a pošle je zákazníkovi. Počet položek se zobrazuje u ikony košíku v hlavičce.
+
+P3 Objednávka
+
+Zákazník klikne na „Přejít k pokladně“. Proces postupuje takto:
+
+Načte údaje o zákazníkovi z úložiště D4 Zákazníci (zakaznici).
+Vezme položky z košíku a vytvoří z nich novou objednávku. Do úložiště D3 Objednávky (objednavky, objednavky_polozky) zapíše i cenu každé knihy v okamžiku nákupu. Pozdější změna ceny tak staré objednávky neovlivní. Trigger v databázi sám dopočítá celkovou cenu objednávky.
+Pošle platební bráně požadavek na platbu s částkou.
+Brána zákazníka provede platbou a vrátí potvrzení, zda platba prošla.
+Při úspěchu proces zapíše platbu do tabulky platby, změní stav objednávky na „zaplacena“ a vyprázdní košík.
+Zákazníkovi zobrazí potvrzení a umožní okamžité stažení e-booku.
+P4 Hodnocení
+
+Zákazník u knihy, kterou si koupil, zadá počet hvězdiček a komentář. Proces je zapíše do úložiště D5 Hodnocení (hodnoceni). Databáze hlídá, aby jeden zákazník ohodnotil jednu knihu jen jednou. Uložené hodnocení pak čte proces P1 při výpočtu průměru zobrazeného v katalogu.
+
+Shrnutí směrů toků
+Tok	Směr
+Zákazník ↔ P1, P2, P3, P4	oba směry (dotaz/akce → odpověď)
+D1 → P1	jen čtení
+P2 ↔ D2	čtení i zápis
+D4 → P3	jen čtení
+P3 → D3	zápis
+P3 ↔ platební brána	požadavek na platbu a potvrzení
+P4 ↔ D5	čtení i zápis
+
+V diagramu je to zjednodušené. Například P3 ve skutečnosti čte i D2 (obsah košíku) a P1 čte i D5 (hodnocení). Jsou to nepovinné toky navíc, které můžeš v draw.io doplnit.
+
+Mohu to také zpracovat jako samostatný dokument (Word nebo PDF) k odevzdání spolu s diagramy.
