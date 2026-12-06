@@ -1,0 +1,47 @@
+
+body {
+    background-color: #043a04;
+    color: white;
+    font-family: "Times New Roman", serif;
+    margin: 20px;
+}
+
+a {
+    color: yellow;
+}
+
+h1 {
+    text-align: center;
+}
+
+.menu, .paticka {
+    text-align: center;
+}
+
+.zprava {
+    background-color: yellow;
+    color: black;
+    padding: 5px;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+td, th {
+    padding: 4px;
+}
+
+img {
+    border: 1px solid white;
+}
+
+.inline {
+    display: inline;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 20px;
+}

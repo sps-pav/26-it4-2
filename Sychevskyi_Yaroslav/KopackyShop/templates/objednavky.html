@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block obsah %}
+<h2>Moje objednávky</h2>
+
+{% for o in objednavky %}
+<h3>Objednávka č. {{ o.id }}</h3>
+<p>Datum: {{ o.vytvoreno }}<br>
+   Stav: <b>{{ o.stav }}</b><br>
+   Celkem: <b>{{ o.celkem }} Kč</b></p>
+
+<ul>
+    {% for p in polozky %}
+    {% if p.objednavka_id == o.id %}
+    <li>{{ p.nazev }}, velikost {{ p.velikost }}, {{ p.mnozstvi }} ks, {{ p.cena_za_kus }} Kč za kus</li>
+    {% endif %}
+    {% endfor %}
+</ul>
+
+<!-- Zrušit jde jen nová objednávka. -->
+{% if o.stav == 'nova' %}
+<form method="post" action="{{ url_for('zrusit_objednavku', oid=o.id) }}">
+    <input type="submit" value="Zrušit objednávku">
+</form>
+{% endif %}
+<hr>
+{% else %}
+<p>Zatím nemáš žádné objednávky.</p>
+{% endfor %}
+{% endblock %}

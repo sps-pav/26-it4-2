@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block obsah %}
+<h2>Přihlášení</h2>
+<form method="post">
+    E-mail: <input name="email" type="email" required><br>
+    Heslo: <input name="heslo" type="password" required><br>
+    <input type="submit" value="Přihlásit se">
+</form>
+<p>Zatím nemáš účet? <a href="{{ url_for('registrace') }}">Registrace</a></p>
+<p>Demo zákazník: zakaznik@demo.cz / demo1234<br>
+   Demo admin: admin@demo.cz / demo1234</p>
+{% endblock %}

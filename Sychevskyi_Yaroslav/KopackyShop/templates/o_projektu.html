@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block obsah %}
+<h2>O projektu</h2>
+
+<p><b>Autor:</b> Yaroslav Sychevskyi</p>
+<p>Školní projekt: internetový obchod s fotbalovými kopačkami. Je napsaný v Pythonu (Flask),
+   data jsou v databázi SQLite, stránky jsou v HTML a CSS.</p>
+
+<h3>Co web umí</h3>
+<ul>
+    <li>katalog kopaček s hledáním, filtry (povrch, značka, velikost nohy, cena) a řazením</li>
+    <li>detail kopaček s dostupností na skladě</li>
+    <li>registrace a přihlášení (hesla jsou uložená jako hash)</li>
+    <li>košík a objednávka s kontrolou skladu</li>
+    <li>historie objednávek zákazníka</li>
+    <li>administrace: správa produktů a objednávek, statistiky</li>
+</ul>
+
+<h3>ER diagram databáze</h3>
+<p><img src="{{ url_for('static', filename='diagrams/er_diagram.png') }}" width="900" alt="ER diagram"></p>
+
+<h3>Vývojový diagram 1: vytvoření objednávky</h3>
+<p><img src="{{ url_for('static', filename='diagrams/tok_objednavky.png') }}" width="800" alt="Vývojový diagram objednávky"></p>
+
+<h3>Vývojový diagram 2: přihlášení a role administrátora</h3>
+<p><img src="{{ url_for('static', filename='diagrams/tok_prihlaseni.png') }}" width="800" alt="Vývojový diagram přihlášení"></p>
+
+<h3>Vývojový diagram 3: přidání do košíku</h3>
+<p><img src="{{ url_for('static', filename='diagrams/tok_kosiku.png') }}" width="800" alt="Vývojový diagram košíku"></p>
+{% endblock %}

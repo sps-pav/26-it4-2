@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <title>BOOTIQ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>BOOTIQ</h1>
+
+<p class="menu">
+    <a href="{{ url_for('index') }}">Domů</a> |
+    <a href="{{ url_for('produkty') }}">Katalog</a> |
+    <a href="{{ url_for('kosik') }}">Košík</a> |
+    <a href="{{ url_for('o_projektu') }}">O projektu</a> |
+    {% if prihlaseny %}
+        <a href="{{ url_for('moje_objednavky') }}">Moje objednávky</a> |
+        {% if je_admin %}<a href="{{ url_for('admin') }}">Administrace</a> |{% endif %}
+        <form class="inline" action="{{ url_for('odhlaseni') }}" method="post">
+            <button type="submit">Odhlásit ({{ prihlaseny }})</button>
+        </form>
+    {% else %}
+        <a href="{{ url_for('prihlaseni') }}">Přihlášení</a> |
+        <a href="{{ url_for('registrace') }}">Registrace</a>
+    {% endif %}
+</p>
+<hr>
+
+{% for zprava in get_flashed_messages() %}
+<p class="zprava"><b>{{ zprava }}</b></p>
+{% endfor %}
+
+{% block obsah %}{% endblock %}
+
+<hr>
+<p class="paticka">BOOTIQ - tvůj obchod s kopačkami</p>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block obsah %}
+<h2>Košík</h2>
+
+{% if polozky %}
+<table border="1">
+    <tr>
+        <th>Kopačky</th><th>Velikost</th><th>Cena za kus</th><th>Množství</th><th>Součet</th><th></th>
+    </tr>
+    {% for p in polozky %}
+    <tr>
+        <td>{{ p.nazev }}</td>
+        <td>{{ p.velikost }}</td>
+        <td>{{ p.cena }} Kč</td>
+        <td>
+            <form class="inline" method="post" action="{{ url_for('upravit_kosik') }}">
+                <input type="hidden" name="klic" value="{{ p.klic }}">
+                <input type="number" name="mnozstvi" value="{{ p.mnozstvi }}" min="1" size="3">
+                <input type="submit" value="Změnit">
+            </form>
+        </td>
+        <td>{{ p.soucet }} Kč</td>
+        <td>
+            <form class="inline" method="post" action="{{ url_for('upravit_kosik') }}">
+                <input type="hidden" name="klic" value="{{ p.klic }}">
+                <input type="hidden" name="mnozstvi" value="0">
+                <input type="submit" value="Odebrat">
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<h3>Celkem: {{ celkem }} Kč</h3>
+<p><a href="{{ url_for('objednat') }}">Pokračovat k objednávce</a></p>
+{% else %}
+<p>Košík je prázdný.</p>
+{% endif %}
+{% endblock %}

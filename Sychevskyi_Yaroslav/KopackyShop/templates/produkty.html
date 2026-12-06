@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block obsah %}
+<h2>Katalog kopaček</h2>
+
+<form method="get">
+    Hledat: <input name="hledat" value="{{ hledat }}"><br>
+
+    Povrch:
+    <select name="kategorie">
+        <option value="0">Všechny</option>
+        {% for k in kategorie_list %}
+        <option value="{{ k.id }}" {% if zvolena_kategorie == k.id %}selected{% endif %}>{{ k.nazev }}</option>
+        {% endfor %}
+    </select><br>
+
+    Značka:
+    <select name="znacka">
+        <option value="">Všechny</option>
+        {% for z in znacky_list %}
+        <option value="{{ z.znacka }}" {% if zvolena_znacka == z.znacka %}selected{% endif %}>{{ z.znacka }}</option>
+        {% endfor %}
+    </select><br>
+
+    Velikost nohy (EU):
+    <select name="velikost">
+        <option value="0">Všechny</option>
+        {% for v in velikosti_list %}
+        <option value="{{ v.cislo }}" {% if zvolena_velikost == v.cislo %}selected{% endif %}>{{ v.cislo }}</option>
+        {% endfor %}
+    </select><br>
+
+    Cena od: <input type="number" name="cena_od" value="{{ cena_od }}" min="0">
+    do: <input type="number" name="cena_do" value="{{ cena_do }}" min="0"> Kč<br>
+
+    Řazení:
+    <select name="razeni">
+        <option value="nazev" {% if razeni=='nazev' %}selected{% endif %}>Podle názvu</option>
+        <option value="nejlevnejsi" {% if razeni=='nejlevnejsi' %}selected{% endif %}>Od nejlevnější</option>
+        <option value="nejdrazsi" {% if razeni=='nejdrazsi' %}selected{% endif %}>Od nejdražší</option>
+    </select><br>
+
+    <input type="submit" value="Filtrovat">
+    <a href="{{ url_for('produkty') }}">Zrušit filtry</a>
+</form>
+
+<p>Nalezeno: {{ produkty|length }}</p>
+
+{% if produkty %}
+<table border="1">
+    <tr>
+        <th>Obrázek</th><th>Značka</th><th>Název</th><th>Povrch</th><th>Cena</th><th></th>
+    </tr>
+    {% for p in produkty %}
+    <tr>
+        <td><img src="{{ obrazek_produktu(p) }}" width="100" alt="{{ p.nazev }}"></td>
+        <td>{{ p.znacka }}</td>
+        <td>{{ p.nazev }}</td>
+        <td>{{ p.kategorie }}</td>
+        <td>{{ p.cena }} Kč</td>
+        <td><a href="{{ url_for('detail', pid=p.id) }}">Detail</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Nic jsme nenašli.</p>
+{% endif %}
+{% endblock %}

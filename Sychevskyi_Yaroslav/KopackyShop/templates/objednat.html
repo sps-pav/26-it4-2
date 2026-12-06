@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block obsah %}
+<h2>Dokončení objednávky</h2>
+
+<table border="1">
+    <tr><th>Kopačky</th><th>Velikost</th><th>Množství</th><th>Součet</th></tr>
+    {% for p in polozky %}
+    <tr><td>{{ p.nazev }}</td><td>{{ p.velikost }}</td><td>{{ p.mnozstvi }}</td><td>{{ p.soucet }} Kč</td></tr>
+    {% endfor %}
+</table>
+<h3>Celkem: {{ celkem }} Kč</h3>
+
+<!-- Platba a doprava jsou jen simulace. -->
+<form method="post">
+    Platba:
+    <select name="platba">
+        <option value="dobirka">Dobírka</option>
+        <option value="prevod">Převodem (simulace)</option>
+    </select><br>
+    Doprava:
+    <select name="doprava">
+        <option value="kuryr">Kurýr</option>
+        <option value="vydejni_misto">Výdejní místo</option>
+    </select><br>
+    <input type="submit" value="Potvrdit objednávku">
+</form>
+{% endblock %}

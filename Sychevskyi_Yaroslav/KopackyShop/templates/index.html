@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block obsah %}
+<h2>Vítejte v obchodě s kopačkami</h2>
+<p>Najdete u nás kopačky Nike, Adidas, Puma a dalších značek.</p>
+
+<form action="{{ url_for('produkty') }}" method="get">
+    Hledat: <input name="hledat">
+    <input type="submit" value="Hledat">
+</form>
+
+<h2>Nejnovější kopačky</h2>
+<table border="1">
+    <tr>
+        <th>Obrázek</th><th>Název</th><th>Cena</th><th></th>
+    </tr>
+    {% for p in produkty %}
+    <tr>
+        <td><img src="{{ obrazek_produktu(p) }}" width="100" alt="{{ p.nazev }}"></td>
+        <td>{{ p.znacka }} {{ p.nazev }}</td>
+        <td>{{ p.cena }} Kč</td>
+        <td><a href="{{ url_for('detail', pid=p.id) }}">Detail</a></td>
+    </tr>
+    {% endfor %}
+</table>
+<p><a href="{{ url_for('produkty') }}">Všechny kopačky</a></p>
+{% endblock %}

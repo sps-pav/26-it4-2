@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block obsah %}
+<h2>Administrace</h2>
+
+<h3>Přehled</h3>
+<ul>
+    <li>Tržby (bez zrušených objednávek): <b>{{ trzby }} Kč</b></li>
+    <li>Prodané kusy (včetně zrušených): <b>{{ prodeje }} ks</b></li>
+    <li>Počet objednávek (bez zrušených): <b>{{ prumer.pocet }}</b>,
+        průměrná hodnota objednávky: <b>{{ prumer.prumer|round|int }} Kč</b></li>
+</ul>
+
+<h3>Tržby podle kategorie</h3>
+<table border="1">
+    <tr><th>Kategorie</th><th>Tržba</th><th>Prodané kusy</th></tr>
+    {% for k in trzby_kategorie %}
+    <tr><td>{{ k.nazev }}</td><td>{{ k.trzba }} Kč</td><td>{{ k.kusy }}</td></tr>
+    {% else %}
+    <tr><td colspan="3">Zatím nic neprodáno.</td></tr>
+    {% endfor %}
+</table>
+
+<h3>Nejprodávanější produkty</h3>
+<ol>
+    {% for s in statistika %}<li>{{ s.nazev }} - {{ s.kusy }} ks</li>{% endfor %}
+</ol>
+
+<h3>Produkty dražší než průměr</h3>
+<ul>
+    {% for p in nad_prumerem %}<li>{{ p.nazev }} - {{ p.cena }} Kč</li>{% endfor %}
+</ul>
+
+<h3>{% if uprava %}Upravit produkt č. {{ uprava.id }}{% else %}Přidat nový produkt{% endif %}</h3>
+<form method="post" action="{{ url_for('admin_produkt') }}">
+    <input type="hidden" name="id" value="{{ uprava.id if uprava else '' }}">
+    Název: <input name="nazev" value="{{ uprava.nazev if uprava else '' }}" required><br>
+    Značka: <input name="znacka" value="{{ uprava.znacka if uprava else '' }}" required><br>
+    Popis: <input name="popis" value="{{ uprava.popis if uprava else '' }}" required><br>
+    Cena v Kč: <input name="cena" type="number" min="0" value="{{ uprava.cena if uprava else '' }}" required><br>
+    Kategorie:
+    <select name="kategorie_id">
+        {% for k in kategorie %}
+        <option value="{{ k.id }}" {% if uprava and uprava.kategorie_id == k.id %}selected{% endif %}>{{ k.nazev }}</option>
+        {% endfor %}
+    </select><br>
+    Velikost:
+    <select name="velikost_id">
+        {% for v in sklady %}<option value="{{ v.id }}">{{ v.cislo }}</option>{% endfor %}
+    </select>
+    Sklad pro tuto velikost: <input name="sklad" type="number" min="0" required><br>
+    <input type="submit" value="Uložit produkt">
+    {% if uprava %}<a href="{{ url_for('admin') }}">Zrušit úpravu</a>{% endif %}
+</form>
+
+<h3>Produkty</h3>
+<table border="1">
+    <tr><th>ID</th><th>Název</th><th>Cena</th><th>Viditelný</th><th></th><th></th></tr>
+    {% for p in produkty %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.znacka }} {{ p.nazev }}</td>
+        <td>{{ p.cena }} Kč</td>
+        <td>{% if p.aktivni %}ano{% else %}skrytý{% endif %}</td>
+        <td><a href="{{ url_for('admin', uprav=p.id) }}">Upravit</a></td>
+        <td>
+            <form class="inline" method="post" action="{{ url_for('admin_skryt', pid=p.id) }}">
+                <input type="submit" value="{% if p.aktivni %}Skrýt{% else %}Zobrazit{% endif %}">
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Objednávky</h3>
+<table border="1">
+    <tr><th>Č.</th><th>Zákazník</th><th>Celkem</th><th>Stav</th><th>Změnit stav</th></tr>
+    {% for o in objednavky %}
+    <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.email }}</td>
+        <td>{{ o.celkem }} Kč</td>
+        <td>{{ o.stav }}</td>
+        <td>
+            <form class="inline" method="post" action="{{ url_for('admin_stav', oid=o.id) }}">
+                <select name="stav">
+                    <option value="nova" {% if o.stav=='nova' %}selected{% endif %}>nová</option>
+                    <option value="zaplacena" {% if o.stav=='zaplacena' %}selected{% endif %}>zaplacená</option>
+                    <option value="odeslana" {% if o.stav=='odeslana' %}selected{% endif %}>odeslaná</option>
+                    <option value="zrusena" {% if o.stav=='zrusena' %}selected{% endif %}>zrušená</option>
+                </select>
+                <input type="submit" value="Změnit">
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

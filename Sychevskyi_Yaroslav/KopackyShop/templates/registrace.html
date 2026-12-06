@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block obsah %}
+<h2>Registrace</h2>
+<!-- Údaje zpracuje Python, heslo se uloží jen jako hash. -->
+<form method="post">
+    Jméno: <input name="jmeno" required><br>
+    E-mail: <input name="email" type="email" required><br>
+    Heslo (alespoň 6 znaků): <input name="heslo" type="password" minlength="6" required><br>
+    <input type="submit" value="Vytvořit účet">
+</form>
+{% endblock %}
