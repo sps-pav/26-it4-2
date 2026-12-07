@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardwario – PC hardware and complete PCs</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="/">Hardwario</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#">Configurator</a></li>
+          <li><a href="/cart">Cart</a></li>
+          <li><a href="#">Log in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="inner">
+      <h1>Hardware that fits together.</h1>
+      <p>PC components and complete computers. Pick your parts and we check they are compatible before you order.</p>
+      <a class="button" href="#">Build your PC</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="categories" id="categories">
+      <h2>Categories</h2>
+      <ul>
+        <li><a href="#">Processors</a></li>
+        <li><a href="#">Motherboards</a></li>
+        <li><a href="#">Graphics cards</a></li>
+        <li><a href="#">Memory</a></li>
+        <li><a href="#">Storage</a></li>
+        <li><a href="#">Power supplies</a></li>
+        <li><a href="#">Cases</a></li>
+        <li><a href="#">Cooling</a></li>
+        <li><a href="#">Complete PCs</a></li>
+      </ul>
+    </section>
+
+    <section id="products">
+      <h2>Products</h2>
+      <ul class="product-grid">
+        {% for product in products %}
+        <li class="product" onclick="window.location.href='/product/{{ product.id }}'">
+          <div class="thumb" aria-hidden="true">CPU</div>
+          <div class="body">
+            <span class="category">{{product.category}}</span>
+            <h3>{{product.title}}</h3>
+            <p class="specs">{{product.specs}}</p>
+            <span class="price">${{product.price}}</span>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hardwario – school project, IT4 2026/27</p>
+  </footer>
+
+</body>
+</html>

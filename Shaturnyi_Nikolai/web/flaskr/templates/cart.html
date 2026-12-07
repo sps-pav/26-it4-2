@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart – Hardwario</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="/">Hardwario</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#">Configurator</a></li>
+          <li><a href="/cart">Cart</a></li>
+          <li><a href="#">Log in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cart">
+      <h1 class="page-title">Your cart</h1>
+
+      <div class="cart-layout">
+
+        <div class="cart-items">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Quantity</th>
+                  <th scope="col">Subtotal</th>
+                  <th scope="col"><span class="visually-hidden">Remove</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for product in products %}
+                <tr>
+                  <td>
+                    <div class="cart-product">
+                      <div class="cart-thumb" aria-hidden="true">CPU</div>
+                      <div>
+                        <a href="/product/{{ product.id }}">{{ product.title }}</a>
+                        <p class="category">Processors</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td>${{ product.price }}</td>
+                  <td>{{ cart[product.id|string] }}</td>
+                  <td class="subtotal">${{ "%.2f"|format(product.price * cart[product.id|string]) }}</td>
+                  <td>
+                    <form action="/remove-from-cart/{{ product.id }}" method="post">
+                      <button class="link-button" type="submit">Remove</button>
+                    </form>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="actions">
+            <button class="button secondary" type="submit" name="action" value="update_cart">Update cart</button>
+            <a class="button-link" href="index.html">Continue shopping</a>
+          </div>
+        </div>
+
+        <aside class="summary" aria-label="Order summary">
+          <h2>Summary</h2>
+          <dl>
+            <div><dt>Items</dt><dd>4</dd></div>
+            <div class="total"><dt>Total (incl. VAT)</dt><dd>${{ total }}</dd></div>
+          </dl>
+          <a class="button" href="#">Go to checkout</a>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hardwario – school project, IT4 2026/27</p>
+  </footer>
+
+</body>
+</html>
