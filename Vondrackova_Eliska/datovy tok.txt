@@ -1,0 +1,36 @@
+1. Registrace a přihlášení
+- Zákazník zadá jméno, e-mail a heslo.
+- Aplikace ověří údaje a zahashuje heslo.
+- Údaje uloží do tabulky uzivatel.
+- Při přihlášení ověří heslo a načte roli uživatele z tabulky role.
+
+2. Prohlížení katalogu
+- Aplikace načte produkty a jejich kategorie z databáze.
+- Zobrazí pouze viditelné produkty.
+- Zákazník může vyhledávat a řadit produkty podle ceny.
+
+3. Nákupní košík
+- Zákazník přidává nebo odebírá produkty.
+- Položky a jejich množství se ukládají do kosik_polozka.
+- Aplikace načítá ceny a vypočítává celkovou cenu košíku.
+
+4. Vytvoření objednávky
+- Zákazník zadá dodací údaje a způsob platby.
+- Aplikace ověří skladové zásoby a vytvoří objednávku.
+- Položky se uloží do polozka_objednavky včetně aktuálních cen.
+- Sníží se skladové zásoby a vyprázdní košík.
+- Celý proces probíhá v transakci (COMMIT / ROLLBACK).
+
+5. Historie objednávek
+- Aplikace načte objednávky konkrétního zákazníka.
+- Pomocí VIEW v_prehled_objednavek zobrazí jejich datum, stav a celkovou cenu.
+
+6. Administrace
+- Aplikace ověří oprávnění administrátora.
+- Administrátor může spravovat produkty, kategorie a objednávky.
+- Má také přístup ke statistikám prodejů.
+
+7. Kontaktní formulář
+- Návštěvník vyplní jméno, e-mail a zprávu.
+- Údaje se uloží do kontaktni_zprava, případně i s ID přihlášeného uživatele.
+- Administrátor může zprávy zobrazovat a zpracovávat.
