@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Listnatec - Dokončení objednávky{% endblock %}
+{% block content %}
+<h1>Dokončení objednávky</h1>
+{% if not session.get('uzivatel_id') %}
+    <p>Objednáváte jako <strong>neregistrovaný zákazník</strong> (můžete se také <a href="{{ url_for('ucty.prihlaseni') }}">přihlásit</a>).</p>
+{% endif %}
+<form method="post">
+    Jméno příjemce:<br>
+    <input type="text" name="jmeno_prijemce" value="{{ session.get('uzivatel_jmeno', '') }}" required><br>
+    E-mail příjemce:<br>
+    <input type="email" name="email_prijemce" value="{{ session.get('uzivatel_email', '') }}" required><br>
+    Adresa:<br>
+    <input type="text" name="adresa" required><br>
+    Město:<br>
+    <input type="text" name="mesto" required><br>
+    PSČ:<br>
+    <input type="text" name="psc" maxlength="5" required><br>
+    Způsob platby:<br>
+    <select name="id_platba">
+        {% for zp in zpusoby_platby %}
+            <option value="{{ zp.id_platba }}">{{ zp.nazev }}</option>
+        {% endfor %}
+    </select><br><br>
+    <button type="submit" class="tlacitko">Odeslat objednávku</button>
+</form>
+{% endblock %}

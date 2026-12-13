@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Listnatec - {{ produkt.nazev if produkt else 'Nenalezeno' }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('katalog.seznam_produktu') }}">&lt; Zpět do katalogu</a>
+{% if produkt %}
+    <h1>{{ produkt.nazev }}</h1>
+    <div class="obrazek" style="width: 300px;">{{ produkt.obrazek or 'fotka' }}</div>
+    <p class="cena">Cena: {{ "%.2f"|format(produkt.cena) }} Kč</p>
+    <p>Skladem: {{ produkt.sklad }} ks</p>
+    <p>{{ produkt.popis }}</p>
+    <h2>Péče o rostlinu</h2>
+    <ul>
+        <li>Světlo: {{ produkt.svetlo }}</li>
+        <li>Zálivka: {{ produkt.zalivka }}</li>
+        <li>Teplota: {{ produkt.teplota }}</li>
+    </ul>
+    <form method="post" action="{{ url_for('kosik.pridat_do_kosiku', id_produkt=produkt.id_produkt) }}">
+        <input type="number" name="mnozstvi" min="1" max="{{ produkt.sklad }}" value="1">
+        <button type="submit" class="tlacitko">Přidat do košíku</button>
+    </form>
+{% else %}
+    <h1>Produkt nebyl nalezen</h1>
+{% endif %}
+{% endblock %}

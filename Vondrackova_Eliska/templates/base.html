@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Listnatec{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="menu">
+        <a class="logo" href="{{ url_for('katalog.index') }}">Listnatec</a>
+        <a href="{{ url_for('katalog.index') }}">Domů</a>
+        <a href="{{ url_for('katalog.seznam_produktu') }}">Katalog</a>
+        <a href="{{ url_for('katalog.o_nas') }}">O nás</a>
+        <a href="{{ url_for('katalog.kontakt') }}">Kontakt</a>
+        {% if session.get('uzivatel_id') %}
+            <a href="{{ url_for('ucty.odhlaseni') }}">Odhlásit ({{ session.get('uzivatel_jmeno') }})</a>
+        {% else %}
+            <a href="{{ url_for('ucty.prihlaseni') }}">Přihlášení</a>
+            <a href="{{ url_for('ucty.registrace') }}">Registrace</a>
+        {% endif %}
+        <a class="kosik" href="{{ url_for('kosik.prehled_kosiku') }}">Košík ({{ pocet_v_kosiku }})</a>
+    </div>
+
+    <div class="obsah">
+        {% for category, msg in get_flashed_messages(with_categories=true) %}
+            <p class="{{ category }}"><strong>{{ msg }}</strong></p>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </div>
+
+    <div class="paticka">&copy; 2026 Listnatec - školní projekt</div>
+</body>
+</html>

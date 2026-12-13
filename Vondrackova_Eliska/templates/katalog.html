@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Listnatec - Katalog{% endblock %}
+{% block content %}
+<h1>Katalog květin</h1>
+
+<form method="get" action="{{ url_for('katalog.seznam_produktu') }}">
+    <input type="text" name="q" placeholder="Hledat rostlinu..." value="{{ hledani }}">
+    <select name="kategorie">
+        <option value="">Všechny kategorie</option>
+        {% for k in kategorie %}
+            <option value="{{ k.id_kategorie }}" {% if vybrana_kategorie == k.id_kategorie %}selected{% endif %}>
+                {{ k.nazev }}
+            </option>
+        {% endfor %}
+    </select>
+    <select name="razeni">
+        <option value="nazev_asc" {% if razeni == 'nazev_asc' %}selected{% endif %}>Název A–Z</option>
+        <option value="cena_asc" {% if razeni == 'cena_asc' %}selected{% endif %}>Cena od nejlevnějšího</option>
+        <option value="cena_desc" {% if razeni == 'cena_desc' %}selected{% endif %}>Cena od nejdražšího</option>
+    </select>
+    <button type="submit" class="tlacitko">Filtrovat</button>
+</form>
+
+{% for p in produkty %}
+<div class="produkt">
+    <div class="obrazek">{{ p.obrazek or 'fotka' }}</div>
+    <h3>{{ p.nazev }}</h3>
+    <p>{{ p.popis }}</p>
+    <p class="cena">{{ "%.2f"|format(p.cena) }} Kč</p>
+    <p>Skladem: {{ p.sklad }} ks</p>
+    <a href="{{ url_for('katalog.detail_produktu', id_produkt=p.id_produkt) }}">Zobrazit detail</a>
+</div>
+{% else %}
+<p>Žádné rostliny neodpovídají zadání.</p>
+{% endfor %}
+{% endblock %}

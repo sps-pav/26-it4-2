@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Listnatec - Přihlášení{% endblock %}
+{% block content %}
+<h1>Přihlášení</h1>
+<form method="post">
+    E-mail:<br><input type="email" name="email" required><br>
+    Heslo:<br><input type="password" name="heslo" required><br>
+    <button type="submit" class="tlacitko">Přihlásit se</button>
+</form>
+{% endblock %}

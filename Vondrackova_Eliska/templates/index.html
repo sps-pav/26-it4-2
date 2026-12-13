@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Listnatec - Domů{% endblock %}
+{% block content %}
+<h1>Vítejte v e-shopu Listnatec</h1>
+<p>Prodáváme pokojové květiny pro každého. U každé rostliny najdete i rady, jak se o ni starat.</p>
+
+<h2>Doporučené květiny</h2>
+{% for p in doporucene %}
+<div class="produkt">
+    <div class="obrazek">{{ p.obrazek or 'fotka' }}</div>
+    <h3>{{ p.nazev }}</h3>
+    <p class="cena">{{ "%.2f"|format(p.cena) }} Kč</p>
+    <a href="{{ url_for('katalog.detail_produktu', id_produkt=p.id_produkt) }}">Zobrazit detail</a>
+</div>
+{% endfor %}
+
+<h2>Aktuální nabídka</h2>
+<p>Tento týden jsou všechny kaktusy se slevou 10 %.</p>
+{% endblock %}

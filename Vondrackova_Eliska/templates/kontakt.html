@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Listnatec - Kontakt{% endblock %}
+{% block content %}
+<h1>Kontakt</h1>
+<p>E-mail: vondrace@spskladno.cz<br>
+Telefon: 123 456 789<br>
+Adresa: Jana Palacha 1840, Kladno</p>
+
+<h2>Napište nám</h2>
+<form method="post">
+    Jméno:<br>
+    <input type="text" name="jmeno" required><br>
+    E-mail:<br>
+    <input type="email" name="email" required><br>
+    Zpráva:<br>
+    <textarea name="zprava" rows="5" required></textarea><br>
+    <button type="submit" class="tlacitko">Odeslat</button>
+</form>
+{% endblock %}

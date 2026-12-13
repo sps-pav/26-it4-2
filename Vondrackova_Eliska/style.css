@@ -1,0 +1,150 @@
+/* ==========================================================
+   style.css - vzhled celeho webu (Listnatec)
+   Tento soubor je spolecny pro vsechny stranky, aby mely
+   stejny design. Kazda stranka ho nacita pres <link>.
+   ========================================================== */
+
+/* ---------- zakladni nastaveni cele stranky ---------- */
+body {
+    font-family: Arial, sans-serif;   /* typ pisma */
+    margin: 0;                        /* zrusi vychozi okraj stranky */
+    background-color: #f2f7f0;        /* svetle zelene pozadi */
+    color: #222;
+    min-height: 100vh;                /* stranka ma vzdy alespon vysku okna */
+    display: flex;                    /* zapne flexbox rozlozeni */
+    flex-direction: column;
+}
+
+/* ---------- horni menu ---------- */
+.menu {
+    background-color: #2e7d32;   /* tmave zelene pozadi listy */
+    padding: 15px;               /* vnitrni odsazeni */
+    overflow: hidden;            /* aby listu nevadil float u kosiku */
+}
+
+/* odkazy v menu */
+.menu a {
+    color: white;
+    text-decoration: none;       /* bez podtrzeni */
+    margin-right: 20px;          /* mezera mezi odkazy */
+    font-size: 18px;
+}
+
+/* po najeti mysi se odkaz podtrhne */
+.menu a:hover {
+    text-decoration: underline;
+}
+
+/* logo je jen odkaz s vetsim a tucnym pismem
+   !important je tam, aby to prebilo .menu a (jinak by zustala 18px) */
+.logo {
+    font-weight: bold;
+    font-size: 24px !important;
+}
+
+/* kosik je v menu uplne vpravo */
+.kosik {
+    float: right;
+    margin-right: 0 !important;  /* vpravo uz zadna mezera neni potreba */
+}
+
+/* ---------- hlavni obsah stranky ---------- */
+.obsah {
+    max-width: 900px;            /* na velkem monitoru max. 900px, na mensim se zmensi */
+    width: 100%;                 /* aby si blok zachoval plnou sirku i ve flexboxu */
+    box-sizing: border-box;      /* padding se zapocita do sirky 100 % */
+    margin: 0 auto;              /* auto zleva i zprava = vycentrovani */
+    padding: 20px;
+    flex: 1;                     /* roztahne se a odtlaci paticku uplne dolu */
+}
+
+/* nadpisy */
+h1 {
+    color: #1b5e20;
+}
+
+/* ---------- karty produktu (katalog, uvodni strana) ---------- */
+.produkt {
+    display: inline-block;       /* produkty se radi vedle sebe */
+    width: 250px;
+    background-color: white;
+    border: 1px solid #aaa;
+    padding: 10px;
+    margin: 10px;
+    vertical-align: top;         /* karty se zarovnaji nahoru */
+}
+
+/* misto pro fotku - zatim jen zeleny obdelnik se slovem "fotka" */
+.obrazek {
+    background-color: #c8e6c9;
+    height: 120px;
+    text-align: center;
+    line-height: 120px;          /* stejne jako vyska = text uprostred */
+    font-size: 16px;
+}
+
+/* cena je cervena a tucna, aby byla videt */
+.cena {
+    font-weight: bold;
+    color: #b71c1c;
+}
+
+/* ---------- tlacitko (je to odkaz <a> nebo <button>, ktery vypada jako tlacitko) ---------- */
+.tlacitko {
+    background-color: #2e7d32;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    text-decoration: none;
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+/* tmavsi barva po najeti mysi */
+.tlacitko:hover {
+    background-color: #1b5e20;
+}
+
+/* ---------- tabulka v kosiku ---------- */
+table {
+    border-collapse: collapse;   /* spoji ohraniceni bunek do jedne cary */
+    width: 100%;
+    background-color: white;
+}
+
+/* th = hlavicka, td = obycejna bunka */
+th, td {
+    border: 1px solid #888;
+    padding: 8px;
+    text-align: left;
+}
+
+/* hlavicka tabulky ma svetle zelene pozadi */
+th {
+    background-color: #a5d6a7;
+}
+
+/* ---------- formulare ---------- */
+input, textarea, select {
+    width: 300px;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+/* ---------- paticka ---------- */
+.paticka {
+    text-align: center;
+    background-color: #2e7d32;
+    color: white;
+    padding: 10px;
+    margin-top: 30px;            /* mezera mezi obsahem a patickou */
+}
+
+.ok {
+    color: #1b5e20;
+}
+
+.error {
+    color: #b71c1c;
+}
