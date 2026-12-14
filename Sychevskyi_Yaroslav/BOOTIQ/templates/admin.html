@@ -31,11 +31,16 @@
 </ul>
 
 <h3>{% if uprava %}Upravit produkt č. {{ uprava.id }}{% else %}Přidat nový produkt{% endif %}</h3>
-<form method="post" action="{{ url_for('admin_produkt') }}">
+<div class="admin-edit-layout">
+<form method="post" action="{{ url_for('admin_produkt') }}" enctype="multipart/form-data">
     <input type="hidden" name="id" value="{{ uprava.id if uprava else '' }}">
     Název: <input name="nazev" value="{{ uprava.nazev if uprava else '' }}" required><br>
     Značka: <input name="znacka" value="{{ uprava.znacka if uprava else '' }}" required><br>
     Popis: <input name="popis" value="{{ uprava.popis if uprava else '' }}" required><br>
+    Obrázek: <input type="file" name="obrazek" accept=".jpg,.jpeg,.png,.webp,.gif,image/*"><br>
+    {% if uprava %}
+        <img src="{{ obrazek_produktu(uprava) }}" alt="Aktuální obrázek" width="120">
+    {% endif %}
     Cena v Kč: <input name="cena" type="number" min="0" value="{{ uprava.cena if uprava else '' }}" required><br>
     Kategorie:
     <select name="kategorie_id">
@@ -51,6 +56,23 @@
     <input type="submit" value="Uložit produkt">
     {% if uprava %}<a href="{{ url_for('admin') }}">Zrušit úpravu</a>{% endif %}
 </form>
+{% if uprava %}
+<aside class="admin-stock">
+    <h4>Dostupnost na skladě</h4>
+    <table border="1">
+        <tr><th>Velikost (EU)</th><th>Skladem</th></tr>
+        {% for v in velikosti_upravy %}
+        <tr>
+            <td>{{ v.cislo }}</td>
+            <td>{% if v.sklad > 0 %}{{ v.sklad }} ks{% else %}vyprodáno{% endif %}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="2">Produkt zatím nemá přiřazené velikosti.</td></tr>
+        {% endfor %}
+    </table>
+</aside>
+{% endif %}
+</div>
 
 <h3>Produkty</h3>
 <table border="1">

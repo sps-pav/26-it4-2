@@ -32,16 +32,41 @@
     Cena od: <input type="number" name="cena_od" value="{{ cena_od }}" min="0">
     do: <input type="number" name="cena_do" value="{{ cena_do }}" min="0"> Kč<br>
 
+    Dostupnost:
+    <label><input type="checkbox" name="skladem" value="1" {% if skladem %}checked{% endif %}>
+        Pouze produkty skladem</label><br>
+
     Řazení:
     <select name="razeni">
         <option value="nazev" {% if razeni=='nazev' %}selected{% endif %}>Podle názvu</option>
         <option value="nejlevnejsi" {% if razeni=='nejlevnejsi' %}selected{% endif %}>Od nejlevnější</option>
         <option value="nejdrazsi" {% if razeni=='nejdrazsi' %}selected{% endif %}>Od nejdražší</option>
+        <option value="nejnovejsi" {% if razeni=='nejnovejsi' %}selected{% endif %}>Nejnovější</option>
     </select><br>
 
-    <input type="submit" value="Filtrovat">
+    <input type="submit" hidden>
     <a href="{{ url_for('produkty') }}">Zrušit filtry</a>
 </form>
+
+<script>
+    const filtrForm = document.querySelector('form[method="get"]');
+    let casovacFiltru;
+
+    filtrForm.addEventListener('change', function (event) {
+        if (event.target.matches('select, input[type="checkbox"]')) {
+            filtrForm.requestSubmit();
+        }
+    });
+
+    filtrForm.addEventListener('input', function (event) {
+        if (event.target.matches('input:not([type="checkbox"]):not([type="submit"])')) {
+            clearTimeout(casovacFiltru);
+            casovacFiltru = setTimeout(function () {
+                filtrForm.requestSubmit();
+            }, 500);
+        }
+    });
+</script>
 
 <p>Nalezeno: {{ produkty|length }}</p>
 
