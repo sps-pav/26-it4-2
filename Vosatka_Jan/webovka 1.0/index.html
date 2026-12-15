@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autobazar Vozovna</title>
+  <!-- Připojíme soubor s vizuálem (barvy, rozložení) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="obal">
+    <!-- Horní lišta -->
+    <header class="hlavicka">
+      <a class="logo" href="index.html">Autobazar Vozovna</a>
+      <nav>
+        <a href="#nabidka">Nabídka</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <!-- Úvod s výběrem ceny, značky a paliva -->
+    <section class="uvod">
+      <h1>Ojeté auto, kterému můžete věřit</h1>
+      <p>Každé auto má ověřený nájezd, servisní historii a půlroční záruku.</p>
+
+      <div class="filtry">
+        <!-- Vyhledávací řádek (přes celou šířku panelu) -->
+        <div class="hledani-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input class="hledani" id="hledani" type="search" placeholder="Hledat auto: Škoda, Golf, Hilux…" aria-label="Hledat auto podle názvu">
+          <!-- Sem JavaScript vkládá návrhy, když něco píšeš -->
+          <ul class="napoveda" id="napoveda" role="listbox" hidden></ul>
+        </div>
+        <div>
+          <label for="cena">Maximální cena</label>
+          <div class="velka-cena" id="cena-text">Bez omezení</div>
+          <input id="cena" type="range" min="150000" max="3000000" step="50000" value="3000000">
+        </div>
+        <div>
+          <label for="znacka">Značka</label>
+          <select id="znacka"></select>   <!-- naplní ho JavaScript -->
+        </div>
+        <div>
+          <label for="palivo">Palivo</label>
+          <select id="palivo"></select>   <!-- naplní ho JavaScript -->
+        </div>
+
+        <!-- Rozšířené hledání (rozbalí se po kliknutí na tlačítko) -->
+        <div class="rozsirene-box">
+          <button id="rozsirene-tlacitko" class="tlacitko-okraj" type="button" aria-expanded="false">Rozšířené hledání</button>
+
+          <div class="rozsirene" id="rozsirene" hidden>
+            <div class="rozsirene-mrizka">
+              <div>
+                <label for="rok-od">Rok výroby</label>
+                <div class="od-do">
+                  <input id="rok-od" type="number" placeholder="od" min="1990" max="2030">
+                  <span>–</span>
+                  <input id="rok-do" type="number" placeholder="do" min="1990" max="2030">
+                </div>
+              </div>
+              <div>
+                <label for="najezd-od">Nájezd (km)</label>
+                <div class="od-do">
+                  <input id="najezd-od" type="number" placeholder="od" min="0" step="1000">
+                  <span>–</span>
+                  <input id="najezd-do" type="number" placeholder="do" min="0" step="1000">
+                </div>
+              </div>
+              <div>
+                <label for="prevodovka">Převodovka</label>
+                <select id="prevodovka"></select>
+              </div>
+              <div>
+                <label for="barva">Barva</label>
+                <select id="barva"></select>
+              </div>
+              <div>
+                <label for="razeni">Řazení</label>
+                <select id="razeni">
+                  <option value="">Výchozí</option>
+                  <option value="cena-asc">Cena: od nejlevnějšího</option>
+                  <option value="cena-desc">Cena: od nejdražšího</option>
+                  <option value="rok-desc">Nejnovější</option>
+                  <option value="najezd-asc">Nejnižší nájezd</option>
+                </select>
+              </div>
+            </div>
+
+            <label>Výbava (auto musí mít všechno, co zaškrtneš)</label>
+            <div class="vybava-box" id="vybava-box"></div>   <!-- naplní ho JavaScript -->
+
+            <button id="rozsirene-zrusit" class="tlacitko-okraj" type="button">Zrušit rozšířené filtry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nabídka aut -->
+    <section id="nabidka">
+      <div id="kategorie"></div>          <!-- tlačítka kategorií -->
+      <h2 id="nadpis-nabidky"></h2>
+      <div class="mrizka" id="mrizka"></div>   <!-- sem JavaScript vloží karty aut -->
+    </section>
+  </div>
+
+  <!-- Kontakt -->
+  <section class="kontakt" id="kontakt">
+    <div class="obal kontakt-obsah">
+      <div>
+        <h2>Domluvte si zkušební jízdu</h2>
+        <p>Telefon: +420 123 456 789</p>
+        <p>E-mail: info@autobazar-vozovna.cz</p>
+        <p>Po–Pá 9:00–18:00, So 9:00–13:00</p>
+      </div>
+      <div>
+        <input id="jmeno" type="text" placeholder="Jméno">
+        <input id="telefon" type="tel" placeholder="Telefon">
+        <textarea id="zprava" placeholder="Které auto vás zajímá?"></textarea>
+        <button id="odeslat" type="button">Odeslat poptávku</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skripty dáváme na konec. Pořadí je důležité: nejdřív data, potom logika. -->
+  <script src="auta.js"></script>
+  <script src="hlavni.js"></script>
+</body>
+</html>

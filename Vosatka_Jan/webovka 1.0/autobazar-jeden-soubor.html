@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Autobazar Vozovna – ojetá auta s ověřenou historií</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f2;--surface:#fff;--ink:#14232b;--muted:#51636d;--line:#cfd8dc;
+  --accent:#f2b705;--on-accent:#14232b;--shadow:0 1px 2px rgba(20,35,43,.12);
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1a20;--surface:#17262e;--ink:#e8eef1;--muted:#9fb2bc;--line:#2b3d47;--shadow:none;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0f1a20;--surface:#17262e;--ink:#e8eef1;--muted:#9fb2bc;--line:#2b3d47;--shadow:none;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Source Sans 3",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:800 1.3rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+.logo span{background:var(--accent);color:var(--on-accent);padding:0 .35em;border-radius:4px;margin-right:.2em}
+nav a{margin-left:20px;text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+.hero{padding:40px 0 48px}
+.hero h1{font-size:clamp(2.2rem,6.5vw,4.6rem);font-weight:800;letter-spacing:-.02em;max-width:14ch}
+.hero p.lead{max-width:48ch;color:var(--muted);font-size:1.2rem;margin:18px 0 28px}
+.price-pick{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);display:grid;gap:18px;grid-template-columns:2fr 1fr 1fr}
+.price-pick label{display:block;font-weight:600;margin-bottom:6px}
+.big{font:800 2rem "Bricolage Grotesque",sans-serif}
+.search{grid-column:1/-1;position:relative}
+.search svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--muted);pointer-events:none}
+.search input{width:100%;font:inherit;font-size:1.15rem;padding:16px 20px 16px 56px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:999px;outline:none}
+.search input:focus{background:var(--surface);border-color:var(--accent);box-shadow:0 0 0 4px rgba(242,183,5,.25)}
+.sug{position:absolute;left:0;right:0;top:100%;margin:8px 0 0;padding:6px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:20}
+.sug li{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-radius:10px;cursor:pointer}
+.sug li:hover,.sug li.on{background:var(--bg)}
+.sug .sp{color:var(--muted);white-space:nowrap}
+.adv-box{grid-column:1/-1}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.ghost:hover{border-color:var(--accent)}
+.adv{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:16px}
+.range{display:flex;align-items:center;gap:8px}
+.adv input[type=number]{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.eq{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 16px;margin:8px 0 16px}
+.eq label{display:flex;align-items:center;gap:8px;font-weight:400;margin:0;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+select{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.count{margin:36px 0 16px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.count h2{font-size:1.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.car{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.pic{position:relative;height:150px;display:flex;align-items:flex-end;justify-content:center;padding:0 24px 14px;background:linear-gradient(var(--line),transparent 120%)}
+.pic svg{width:100%;max-width:240px;height:auto}
+.tag{position:absolute;top:10px;left:10px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 9px;font-size:.85rem;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.car h3{font-size:1.2rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;color:var(--muted)}
+dd{margin:0;color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.price{font:800 1.5rem "Bricolage Grotesque",sans-serif}
+button,.btn{font:600 1rem "Source Sans 3",sans-serif;background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{filter:brightness(.95)}
+.empty{padding:40px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;padding:64px 0}
+.why h3{font-size:1.25rem;margin-bottom:6px}
+.why p{margin:0;color:var(--muted)}
+.contact{background:var(--ink);color:var(--bg);padding:56px 0}
+.contact .in{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.contact h2{font-size:2rem;margin-bottom:12px}
+.contact p{margin:0 0 8px;opacity:.85}
+.contact input,.contact textarea{width:100%;font:inherit;padding:11px;margin-bottom:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.contact textarea{min-height:90px;resize:vertical}
+footer{padding:22px 0;color:var(--muted);font-size:.95rem}
+body.detail .hero,body.detail #nabidka,body.detail .why{display:none}
+#detailView{display:none;padding:12px 0 56px}
+body.detail #detailView{display:block}
+.back{display:inline-block;margin-bottom:18px;font-weight:600}
+.dgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.dpic{background:linear-gradient(var(--line),transparent 120%);border-radius:14px;padding:40px 28px 24px}
+.dpic svg{width:100%;height:auto}
+.kat{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 9px;font-size:.85rem;font-weight:600}
+#detailView h1{font-size:clamp(1.9rem,4.5vw,3rem);margin:10px 0}
+#detailView .big{margin:6px 0 14px}
+#detailView h2{font-size:1.3rem;margin-bottom:10px}
+.dcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px;margin-top:40px}
+#detailView ul{margin:0;padding-left:20px}
+#detailView li{margin-bottom:4px}
+.rel a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.rel a:hover span{text-decoration:underline}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr}}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media (max-width:760px){
+  .price-pick{grid-template-columns:1fr}
+  .contact .in{grid-template-columns:1fr}
+  nav a{margin-left:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#"><span>Auto</span>bazar Vozovna</a>
+    <nav><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1>Ojeté auto, kterému můžete věřit</h1>
+    <p class="lead">Každé auto u nás má ověřený nájezd, kompletní servisní historii a půlroční záruku. Vyberte si podle rozpočtu.</p>
+    <div class="price-pick">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="hledani" type="search" placeholder="Hledat auto: Škoda, Golf, Hilux…" aria-label="Hledat auto podle názvu">
+        <ul id="sug" class="sug" role="listbox" hidden></ul>
+      </div>
+      <div>
+        <label for="price">Maximální cena</label>
+        <div class="big" id="priceOut">Bez omezení</div>
+        <input id="price" type="range" min="150000" max="3000000" step="50000" value="3000000">
+      </div>
+      <div>
+        <label for="brand">Značka</label>
+        <select id="brand"></select>
+      </div>
+      <div>
+        <label for="fuel">Palivo</label>
+        <select id="fuel"></select>
+      </div>
+      <div class="adv-box">
+        <button id="advBtn" class="ghost" type="button" aria-expanded="false">Rozšířené hledání</button>
+        <div class="adv" id="adv" hidden>
+          <div class="adv-grid">
+            <div><label for="yFrom">Rok výroby</label><div class="range"><input id="yFrom" type="number" placeholder="od" min="1990" max="2030"><span>–</span><input id="yTo" type="number" placeholder="do" min="1990" max="2030"></div></div>
+            <div><label for="kFrom">Nájezd (km)</label><div class="range"><input id="kFrom" type="number" placeholder="od" min="0" step="1000"><span>–</span><input id="kTo" type="number" placeholder="do" min="0" step="1000"></div></div>
+            <div><label for="gear">Převodovka</label><select id="gear"></select></div>
+            <div><label for="color">Barva</label><select id="color"></select></div>
+            <div><label for="sort">Řazení</label><select id="sort"><option value="">Výchozí</option><option value="p-asc">Cena: od nejlevnějšího</option><option value="p-desc">Cena: od nejdražšího</option><option value="y-desc">Nejnovější</option><option value="km-asc">Nejnižší nájezd</option></select></div>
+          </div>
+          <label>Výbava (auto musí mít všechno, co zaškrtneš)</label>
+          <div class="eq" id="eq"></div>
+          <button id="advReset" class="ghost" type="button">Zrušit rozšířené filtry</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nabidka">
+    <div class="chips" id="chips" role="group" aria-label="Kategorie"></div>
+    <div class="count"><h2 id="countTitle">Nabídka</h2><span style="color:var(--muted)">Ceny jsou včetně DPH</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="detailView"></section>
+
+  <section class="why">
+    <div><h3>Ověřená historie</h3><p>Před nákupem kontrolujeme nájezd, servisní knížku i původ vozu v zahraničních databázích.</p></div>
+    <div><h3>Záruka 6 měsíců</h3><p>Pokud se do půl roku objeví skrytá závada, opravíme ji na naše náklady.</p></div>
+    <div><h3>Výkup a financování</h3><p>Vaše staré auto od nás vykoupíme a zbytek můžete splácet na leasing nebo úvěr.</p></div>
+  </section>
+</div>
+
+<section class="contact" id="kontakt">
+  <div class="wrap in">
+    <div>
+      <h2>Domluvte si zkušební jízdu</h2>
+      <p>Po–Pá 9:00–18:00, So 9:00–13:00</p>
+      <p>Telefon: +420 123 456 789</p>
+      <p>E-mail: info@autobazar-vozovna.cz</p>
+      <p>Adresa: Ukázková 12, 272 01 Kladno</p>
+    </div>
+    <div>
+      <input id="cName" type="text" placeholder="Jméno" aria-label="Jméno">
+      <input id="cPhone" type="tel" placeholder="Telefon" aria-label="Telefon">
+      <textarea id="cMsg" placeholder="Které auto vás zajímá?" aria-label="Zpráva"></textarea>
+      <button id="send" type="button">Odeslat poptávku</button>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><footer>© 2026 Autobazar Vozovna. Ukázkové údaje, před spuštěním je nahraďte vlastními.</footer></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CATS={all:"Vše",luxusni:"Luxusní",osobni:"Osobní",suv:"SUV",dodavky:"Dodávky",sportovni:"Sportovní",pickupy:"Pick-upy"};
+const mk=(t,rows)=>rows.map(([n,y,km,f,g,p,c])=>({n,b:n.split(" ")[0],y,km,f,g,p,c,t}));
+const cars=[
+...mk("luxusni",[
+ ["BMW 530d xDrive",2020,89000,"Nafta","Automat",1149000,"#1b1f24"],
+ ["Mercedes-Benz E 300 de",2021,64000,"Hybrid","Automat",1249000,"#7a7f86"],
+ ["Audi A8 50 TDI",2019,98000,"Nafta","Automat",1399000,"#2a3b52"],
+ ["Porsche Panamera 4",2018,71000,"Benzín","Automat",1790000,"#6b1f2a"],
+ ["Lexus LS 500h",2020,55000,"Hybrid","Automat",1590000,"#cfd3d6"],
+ ["Mercedes-Benz S 350 d",2018,124000,"Nafta","Automat",1490000,"#101820"],
+ ["Volvo S90 D5 AWD",2019,96000,"Nafta","Automat",929000,"#9aa3a8"],
+ ["Audi A6 Avant 50 TDI quattro",2019,91000,"Nafta","Automat",999000,"#101820"]]),
+...mk("osobni",[
+ ["Škoda Fabia 1.0 TSI",2021,54000,"Benzín","Manuál",289000,"#b8322a"],
+ ["Škoda Octavia 2.0 TDI",2019,118000,"Nafta","Manuál",379000,"#2f5d8a"],
+ ["Volkswagen Golf 1.5 TSI",2020,76000,"Benzín","Automat",419000,"#4a5560"],
+ ["Toyota Corolla 1.8 Hybrid",2021,62000,"Hybrid","Automat",449000,"#b9c0c4"],
+ ["Hyundai i30 1.4 T-GDI",2020,69000,"Benzín","Manuál",319000,"#d9a441"],
+ ["Nissan Note 1.2 Hřebec edice",2016,160000,"Benzín","Manuál",129000,"#3b2a20"],
+ ["Kia Ceed 1.4 T-GDI",2020,52000,"Benzín","Manuál",339000,"#b9c0c4"],
+ ["Opel Astra 1.6 CDTI",2017,138000,"Nafta","Manuál",239000,"#4a5560"],
+ ["Mazda 3 2.0 Skyactiv-G",2019,67000,"Benzín","Automat",399000,"#8a1c1c"],
+ ["Audi A4 Avant 2.0 TDI",2019,103000,"Nafta","Automat",579000,"#cfd3d6"],
+ ["Audi A3 Sportback 1.5 TFSI",2020,49000,"Benzín","Manuál",469000,"#b9c0c4"]]),
+...mk("suv",[
+ ["Hyundai Tucson 1.6 CRDi",2018,132000,"Nafta","Automat",399000,"#5b6b4a"],
+ ["Škoda Kodiaq 2.0 TDI",2019,104000,"Nafta","Automat",689000,"#3b4a3f"],
+ ["Toyota RAV4 2.5 Hybrid",2021,58000,"Hybrid","Automat",769000,"#8c9aa3"],
+ ["Škoda Enyaq iV 80",2022,41000,"Elektro","Automat",849000,"#1d7a8c"],
+ ["BMW X5 xDrive30d",2019,112000,"Nafta","Automat",1099000,"#23272b"],
+ ["Kia Sportage 1.6 T-GDI",2020,71000,"Benzín","Automat",599000,"#5b6b4a"],
+ ["Mazda CX-5 2.2 Skyactiv-D",2018,119000,"Nafta","Automat",489000,"#8c9aa3"],
+ ["Suzuki Vitara 1.4 BoosterJet",2019,63000,"Benzín","Manuál",369000,"#d9a441"],
+ ["Audi Q5 2.0 TDI quattro",2019,98000,"Nafta","Automat",849000,"#3b4a3f"],
+ ["Audi Q7 3.0 TDI quattro",2018,126000,"Nafta","Automat",1049000,"#23272b"],
+ ["Mercedes-Benz GLC 63 S AMG Coupé",2019,58000,"Benzín","Automat",1990000,"#cfd3d6"]]),
+...mk("dodavky",[
+ ["Citroën Berlingo 1.5 BlueHDi",2021,72000,"Nafta","Manuál",349000,"#c9a227"],
+ ["Renault Master L3H2",2018,158000,"Nafta","Manuál",389000,"#e8e8e4"],
+ ["Ford Transit Custom 2.0 TDCi",2019,126000,"Nafta","Manuál",459000,"#d6dadc"],
+ ["Mercedes-Benz Sprinter 316 CDI",2019,141000,"Nafta","Manuál",629000,"#9aa3a8"],
+ ["Volkswagen Transporter T6 2.0 TDI",2020,98000,"Nafta","Automat",1099000,"#3c5f9a"],
+ ["Opel Vivaro 2.0 CDTI",2019,121000,"Nafta","Manuál",419000,"#e8e8e4"]]),
+...mk("sportovni",[
+ ["Mazda MX-5 2.0",2019,33000,"Benzín","Manuál",599000,"#8a1c1c"],
+ ["Audi TT 2.0 TFSI",2018,62000,"Benzín","Automat",749000,"#b8322a"],
+ ["Ford Mustang GT 5.0",2019,47000,"Benzín","Manuál",1099000,"#1f6f43"],
+ ["BMW M2 Competition",2018,52000,"Benzín","Manuál",1349000,"#2f5d8a"],
+ ["Porsche 911 Carrera",2017,48000,"Benzín","Automat",2390000,"#f2b705"],
+ ["Porsche Cayman S 2.7",2014,78000,"Benzín","Automat",1290000,"#cfd3d6"],
+ ["Nissan 370Z 3.7",2015,69000,"Benzín","Manuál",649000,"#d9a441"],
+ ["Subaru BRZ 2.0",2018,44000,"Benzín","Manuál",579000,"#1f4f8a"],
+ ["Toyota GR86 2.4",2022,18000,"Benzín","Manuál",899000,"#b8322a"],
+ ["Honda Civic Type R 2.0 VTEC",2018,58000,"Benzín","Manuál",849000,"#e8e8e4"],
+ ["Volkswagen Golf R 2.0 TSI",2019,72000,"Benzín","Automat",889000,"#2a3b52"],
+ ["Mini John Cooper Works 2.0",2019,51000,"Benzín","Automat",649000,"#3a3f44"],
+ ["Chevrolet Corvette C7 6.2 V8",2016,39000,"Benzín","Automat",1990000,"#8a1c1c"],
+ ["Audi RS3 Sportback 2.5 TFSI",2018,61000,"Benzín","Automat",1099000,"#7a7f86"],
+ ["Audi S3 Sedan 2.0 TFSI",2019,54000,"Benzín","Automat",789000,"#2a3b52"],
+ ["Audi RS5 Coupé 2.9 TFSI",2018,66000,"Benzín","Automat",1349000,"#2f5d8a"],
+ ["Audi R8 V10 5.2 FSI",2017,29000,"Benzín","Automat",2890000,"#f2b705"],
+ ["BMW M3 Competition",2018,52000,"Benzín","Automat",1799000,"#1f6f43"],
+ ["BMW M4 Coupé 3.0",2017,58000,"Benzín","Manuál",1399000,"#d9a441"],
+ ["BMW M5 4.4 V8",2019,41000,"Benzín","Automat",2290000,"#101820"],
+ ["BMW Z4 M40i",2019,36000,"Benzín","Automat",1190000,"#b8322a"],
+ ["BMW M240i xDrive",2019,62000,"Benzín","Automat",899000,"#8c9aa3"],
+ ["Mercedes-Benz C 63 S AMG",2017,63000,"Benzín","Automat",1449000,"#3a3f44"],
+ ["Mercedes-Benz AMG GT 4.0 V8",2018,32000,"Benzín","Automat",2690000,"#8a1c1c"],
+ ["Mercedes-Benz A 45 S AMG",2020,41000,"Benzín","Automat",1199000,"#e8e8e4"],
+ ["Mercedes-Benz E 63 S AMG",2018,74000,"Benzín","Automat",1749000,"#2a3b52"]]),
+...mk("pickupy",[
+ ["Mitsubishi L200 2.2 DI-D",2018,118000,"Nafta","Manuál",559000,"#8f2d2d"],
+ ["Isuzu D-Max 1.9 DDi",2020,79000,"Nafta","Manuál",679000,"#4f6b3f"],
+ ["Toyota Hilux 2.4 D-4D",2020,87000,"Nafta","Automat",799000,"#cfd3d6"],
+ ["Ford Ranger 2.0 EcoBlue",2021,61000,"Nafta","Automat",959000,"#3a3f44"],
+ ["Nissan Navara 2.3 dCi",2018,109000,"Nafta","Manuál",579000,"#3a3f44"],
+ ["Volkswagen Amarok 3.0 TDI",2019,98000,"Nafta","Automat",949000,"#1d7a8c"]])
+];
+cars.forEach((c,i)=>c.id=i+1);
+const INTRO={luxusni:"Reprezentativní vůz s tichou kabinou a bohatou výbavou, na dlouhé cesty i služební jízdy.",osobni:"Praktické auto do města i na každodenní dojíždění, s nízkými náklady na provoz.",suv:"Prostorné auto s vyšším posedem, vhodné pro rodinu, víkendové výlety i zimní silnice.",dodavky:"Spolehlivý pracovní vůz s velkým prostorem pro náklad, vhodný pro řemeslníky i firmy.",sportovni:"Auto, které je radost řídit: svižné zrychlení a přesné řízení na klikatých silnicích.",pickupy:"Odolný pracovní stroj s vysokou nosností, který zvládne terén i stavbu."};
+const FUEL={Nafta:"Úsporný naftový motor se hodí na dlouhé trasy.",Benzín:"Benzínový motor je svižný a nenáročný na údržbu.",Hybrid:"Hybridní pohon šetří palivo hlavně ve městě.",Elektro:"Elektrický pohon je tichý a v provozu velmi levný."};
+const EQ={luxusni:["Kožené sedačky s vyhříváním","Adaptivní tempomat","Panoramatické střešní okno","Kamery kolem vozu","Prémiový audiosystém"],osobni:["Klimatizace","Bluetooth a USB","Parkovací senzory","Vyhřívaná přední sedadla","Tempomat"],suv:["Vyšší světlá výška","Tažné zařízení","Couvací kamera","Asistent jízdy v pruhu","Střešní nosiče"],dodavky:["Velký nákladový prostor","Posuvné boční dveře","Ochranný obklad ložné plochy","Tažné zařízení","Couvací kamera"],sportovni:["Sportovní podvozek","Sportovní sedačky","Kola z lehké slitiny","Výkonné brzdy","Volitelné jízdní režimy"],pickupy:["Pohon 4×4","Uzávěrka diferenciálu","Kryt ložné plochy","Tažné zařízení","Zesílené odpružení"]};
+const CHK=["Nájezd ověřen v databázích","Kompletní servisní historie","Kontrola karoserie a laku","Diagnostika motoru a elektroniky","Prohlídka brzd, podvozku a pneumatik"];
+/* Ilustrace karoserií: b = tvar, w = okna, x = osy kol, y/r = výška a velikost kol, v = šířka plátna */
+const S={
+ osobni:{v:210,x:[55,160],y:70,r:14,b:"M10 70V58c0-6 3-9 9-10l34-7c8-10 20-17 34-17h34c14 0 24 7 32 16l36 8c8 2 11 5 11 11v11z",w:"M70 40c6-8 14-13 24-13h30c8 0 14 5 20 14z"},
+ luxusni:{v:224,x:[56,172],y:70,r:14,b:"M6 70V60c0-6 3-9 9-10l42-9c14-11 28-17 46-17h28c16 0 28 8 40 19l36 7c6 2 8 4 8 9v11z",w:"M78 42c8-8 16-15 26-16h26c10 1 20 8 28 18z"},
+ suv:{v:212,x:[52,160],y:72,r:16,b:"M10 74V50c0-6 3-9 9-10l30-6c8-12 18-18 30-18h66c10 0 18 4 24 14l22 8c8 3 12 6 12 12v24z",w:"M62 36c6-8 12-12 20-12h64c6 0 12 4 16 12z"},
+ dodavky:{v:208,x:[48,160],y:72,r:15,b:"M8 72V30c0-6 4-10 10-10h128c6 0 10 2 14 8l22 18c10 3 18 6 18 14v12z",w:"M152 28h8l20 17h-28z"},
+ sportovni:{v:224,x:[52,172],y:70,r:13,b:"M6 70V62c0-5 3-8 9-9l50-8c14-9 28-13 44-13h24c12 0 22 5 32 14l40 8c8 1 12 4 12 9v7z",w:"M88 45c10-7 18-11 28-11h14c8 0 14 4 22 11z"},
+ pickupy:{v:206,x:[44,160],y:72,r:15,b:"M8 72V44h86v-2h14c6-10 14-16 24-16h20c6 0 10 3 14 12l20 8c6 2 10 5 10 10v16z",w:"M114 42c4-7 10-12 18-12h18c4 0 8 3 10 12z"}
+};
+const art=c=>{const s=S[c.t];return `<svg viewBox="0 0 ${s.v} 90" role="img" aria-label="${c.n}"><ellipse cx="${s.v/2}" cy="86" rx="${s.v/2-12}" ry="3.5" fill="rgba(0,0,0,.18)"/><path d="${s.b}" fill="${c.c}"/><path d="${s.w}" fill="rgba(255,255,255,.55)"/>${s.x.map(x=>`<circle cx="${x}" cy="${s.y}" r="${s.r}" fill="#14232b"/><circle cx="${x}" cy="${s.y}" r="${s.r*.42}" fill="#cfd8dc"/>`).join("")}</svg>`};
+let cat="all";
+const $=id=>document.getElementById(id);
+const kc=n=>n.toLocaleString("cs-CZ")+" Kč";
+const km=n=>n.toLocaleString("cs-CZ")+" km";
+const fill=(sel,all,vals)=>{sel.innerHTML=[all,...vals].map((v,i)=>`<option value="${i?v:""}">${v}</option>`).join("")};
+fill($("brand"),"Všechny značky",[...new Set(cars.map(c=>c.b))]);
+fill($("fuel"),"Všechna paliva",[...new Set(cars.map(c=>c.f))]);
+function drawChips(){
+  $("chips").innerHTML=Object.keys(CATS).map(k=>`<button type="button" class="chip" data-cat="${k}" aria-pressed="${k===cat}">${CATS[k]} (${k==="all"?cars.length:cars.filter(c=>c.t===k).length})</button>`).join("");
+}
+$("chips").addEventListener("click",e=>{const k=e.target.dataset.cat;if(!k)return;cat=k;drawChips();render()});
+drawChips();
+
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+/* Rozšířené hledání */
+const COL={"#1b1f24":"Černá","#101820":"Černá","#23272b":"Černá","#3a3f44":"Šedá","#4a5560":"Šedá","#7a7f86":"Šedá","#8c9aa3":"Stříbrná","#9aa3a8":"Stříbrná","#b9c0c4":"Stříbrná","#cfd3d6":"Stříbrná","#d6dadc":"Stříbrná","#e8e8e4":"Bílá","#2a3b52":"Modrá","#2f5d8a":"Modrá","#3c5f9a":"Modrá","#1f4f8a":"Modrá","#1d7a8c":"Modrá","#b8322a":"Červená","#8a1c1c":"Červená","#8f2d2d":"Červená","#6b1f2a":"Červená","#5b6b4a":"Zelená","#3b4a3f":"Zelená","#1f6f43":"Zelená","#4f6b3f":"Zelená","#f2b705":"Žlutá","#d9a441":"Žlutá","#c9a227":"Žlutá","#3b2a20":"Hnědá"};
+const colName=c=>COL[c.c]||"Jiná";
+$("eq").innerHTML=[...new Set(Object.values(EQ).flat())].map(x=>`<label><input type="checkbox" value="${x}"> ${x}</label>`).join("");
+fill($("gear"),"Všechny",[...new Set(cars.map(c=>c.g))]);
+fill($("color"),"Všechny barvy",["Černá","Bílá","Šedá","Stříbrná","Červená","Modrá","Zelená","Žlutá","Hnědá"]);
+const num=(id,d)=>{const v=$(id).value;return v===""?d:+v};
+function advState(){return{yf:num("yFrom",0),yt:num("yTo",9999),kf:num("kFrom",0),kt:num("kTo",1e9),g:$("gear").value,col:$("color").value,eq:[...document.querySelectorAll("#eq input:checked")].map(x=>x.value)}}
+function advOk(c,s){return c.y>=s.yf&&c.y<=s.yt&&c.km>=s.kf&&c.km<=s.kt&&(!s.g||c.g===s.g)&&(!s.col||colName(c)===s.col)&&s.eq.every(x=>EQ[c.t].includes(x))}
+$("advBtn").addEventListener("click",e=>{const o=!$("adv").hidden;$("adv").hidden=o;e.currentTarget.setAttribute("aria-expanded",String(!o))});
+$("adv").addEventListener("input",render);
+$("advReset").addEventListener("click",()=>{$("adv").querySelectorAll("input").forEach(i=>{if(i.type==="checkbox")i.checked=false;else i.value=""});["gear","color","sort"].forEach(id=>$(id).value="");render()});
+function render(){
+  const max=+$("price").value,b=$("brand").value,f=$("fuel").value,q=norm($("hledani").value);
+  $("priceOut").textContent=max>=3000000?"Bez omezení":kc(max);
+  const S=advState();
+  const list=cars.filter(c=>c.p<=max&&(cat==="all"||c.t===cat)&&(!b||c.b===b)&&(!f||c.f===f)&&(!q||norm(c.n).includes(q))&&advOk(c,S));
+  const so=$("sort").value;
+  if(so==="p-asc")list.sort((a,b)=>a.p-b.p);else if(so==="p-desc")list.sort((a,b)=>b.p-a.p);else if(so==="y-desc")list.sort((a,b)=>b.y-a.y);else if(so==="km-asc")list.sort((a,b)=>a.km-b.km);
+  const nAdv=(S.yf>0)+(S.yt<9999)+(S.kf>0)+(S.kt<1e9)+!!S.g+!!S.col+S.eq.length;
+  $("advBtn").textContent="Rozšířené hledání"+(nAdv?` (${nAdv})`:"");
+  $("countTitle").textContent=list.length===0?"Nic jsme nenašli":list.length+" "+(list.length===1?"auto":list.length<5?"auta":"aut")+" v nabídce";
+  $("grid").innerHTML=list.length?list.map(c=>`
+   <article class="car">
+    <a class="pic" href="#auto-${c.id}" aria-label="Detail: ${c.n}"><span class="tag">${CATS[c.t]}</span>${art(c)}</a>
+    <div class="body">
+     <h3><a href="#auto-${c.id}" style="text-decoration:none">${c.n}</a></h3>
+     <dl><dt>Rok</dt><dd>${c.y}</dd><dt>Nájezd</dt><dd>${km(c.km)}</dd><dt>Palivo</dt><dd>${c.f}</dd><dt>Převodovka</dt><dd>${c.g}</dd></dl>
+     <div class="row"><span class="price">${kc(c.p)}</span><a class="btn" href="#auto-${c.id}">Detail</a></div>
+    </div>
+   </article>`).join(""):`<div class="empty" style="grid-column:1/-1">Zkuste zvýšit maximální cenu nebo zrušit filtr značky či paliva.</div>`;
+}
+["price","brand","fuel","hledani"].forEach(id=>$(id).addEventListener("input",render));
+/* Návrhy pod vyhledávacím řádkem */
+const sug=$("sug"),inp=$("hledani");let sel=-1;
+function hideSug(){sug.hidden=true;sel=-1}
+function showSug(){
+  const q=norm(inp.value);
+  if(!q){hideSug();return}
+  const hits=[];
+  for(const c of cars){const i=norm(c.n).indexOf(q);if(i>-1)hits.push({c,i,w:i===0||c.n[i-1]===" "})}
+  if(!hits.length){hideSug();return}
+  hits.sort((a,b)=>b.w-a.w);
+  sug.innerHTML=hits.slice(0,6).map(({c,i})=>`<li role="option" data-n="${c.n}"><span>${c.n.slice(0,i)}<strong>${c.n.slice(i,i+q.length)}</strong>${c.n.slice(i+q.length)}</span><span class="sp">${kc(c.p)}</span></li>`).join("");
+  sug.hidden=false;sel=-1;
+}
+function pick(n){inp.value=n;hideSug();render()}
+inp.addEventListener("input",showSug);
+inp.addEventListener("focus",showSug);
+inp.addEventListener("blur",()=>setTimeout(hideSug,200));
+sug.addEventListener("click",e=>{const li=e.target.closest("li");if(li)pick(li.dataset.n)});
+inp.addEventListener("keydown",e=>{
+  const li=sug.querySelectorAll("li");
+  if(sug.hidden||!li.length)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+li.length)%li.length;li.forEach((x,k)=>x.classList.toggle("on",k===sel))}
+  else if(e.key==="Enter"&&sel>-1){e.preventDefault();pick(li[sel].dataset.n)}
+  else if(e.key==="Escape")hideSug();
+});
+$("detailView").addEventListener("click",e=>{
+  const car=e.target.dataset.car;if(!car)return;
+  $("cMsg").value="Dobrý den, zajímá mě vůz "+car+".";
+  $("kontakt").scrollIntoView();$("cName").focus({preventScroll:true});
+});
+let t;
+$("send").addEventListener("click",()=>{
+  if(!$("cName").value.trim()||!$("cPhone").value.trim()){toast("Vyplňte prosím jméno a telefon.");return}
+  toast("Poptávka odeslána. Ozveme se vám do jednoho pracovního dne.");
+  ["cName","cPhone","cMsg"].forEach(i=>$(i).value="");
+});
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(t);t=setTimeout(()=>e.classList.remove("on"),3500)}
+function showDetail(c){
+  const rel=cars.filter(x=>x.t===c.t&&x.id!==c.id);
+  $("detailView").innerHTML=`<a class="back" href="#nabidka">Zpět na nabídku</a>
+  <div class="dgrid"><div class="dpic">${art(c)}</div>
+   <div><span class="kat">${CATS[c.t]}</span><h1>${c.n}</h1><div class="big">${kc(c.p)}</div>
+    <p>${INTRO[c.t]} ${FUEL[c.f]} Auto vám rádi ukážeme a vezmeme vás na zkušební jízdu.</p>
+    <button type="button" data-car="${c.n}">Mám zájem o toto auto</button></div></div>
+  <div class="dcols">
+   <div><h2>Parametry</h2><dl><dt>Rok výroby</dt><dd>${c.y}</dd><dt>Nájezd</dt><dd>${km(c.km)}</dd><dt>Palivo</dt><dd>${c.f}</dd><dt>Převodovka</dt><dd>${c.g}</dd><dt>Záruka</dt><dd>6 měsíců</dd><dt>Číslo nabídky</dt><dd>AV-${1000+c.id}</dd></dl></div>
+   <div><h2>Výbava</h2><ul>${EQ[c.t].map(x=>`<li>${x}</li>`).join("")}</ul></div>
+   <div><h2>Co jsme zkontrolovali</h2><ul>${CHK.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  </div>
+  <h2 style="margin:40px 0 8px">Další auta v kategorii ${CATS[c.t]}</h2>
+  <div class="rel">${rel.map(x=>`<a href="#auto-${x.id}"><span>${x.n}</span><strong>${kc(x.p)}</strong></a>`).join("")}</div>`;
+}
+const BASE=document.title;
+function route(){
+  const m=/^#auto-(\d+)$/.exec(location.hash),c=m&&cars.find(x=>x.id==m[1]);
+  document.body.classList.toggle("detail",!!c);
+  if(c){showDetail(c);document.title=c.n+" – Autobazar Vozovna";window.scrollTo(0,0)}
+  else{
+    document.title=BASE;
+    const el=location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    el?el.scrollIntoView():window.scrollTo(0,0);
+  }
+}
+window.addEventListener("hashchange",route);
+render();
+route();
+</script>
+</body>
+</html>

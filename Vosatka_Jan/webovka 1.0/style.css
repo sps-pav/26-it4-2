@@ -1,0 +1,209 @@
+/* ===== STYLE.CSS – vzhled obou stránek ===== */
+
+/* Barvy si pojmenujeme jednou a pak je používáme všude jako var(--nazev).
+   Chceš jinou barvu tlačítek? Změň --zluta a změní se všude. */
+:root {
+  --pozadi: #eef1f2;
+  --karta: #ffffff;
+  --text: #14232b;
+  --seda: #51636d;
+  --caro: #cfd8dc;
+  --zluta: #f2b705;
+}
+
+* { box-sizing: border-box; }   /* šířka prvků zahrnuje i odsazení – přehlednější */
+
+body {
+  margin: 0;
+  background: var(--pozadi);
+  color: var(--text);
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: inherit; }
+
+/* Obal: obsah na střed, maximálně 1080 px široký */
+.obal { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== Horní lišta ===== */
+.hlavicka { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+.logo { font-size: 1.3rem; font-weight: bold; text-decoration: none; }
+.hlavicka nav a { margin-left: 20px; text-decoration: none; font-weight: bold; }
+
+/* ===== Úvod a filtry ===== */
+.uvod { padding: 30px 0 40px; }
+.uvod h1 { font-size: clamp(2rem, 6vw, 4rem); max-width: 14ch; margin: 0 0 12px; line-height: 1.1; }
+.filtry {
+  display: grid;                          /* rozložení do sloupců */
+  grid-template-columns: 2fr 1fr 1fr;     /* první sloupec je dvakrát širší */
+  gap: 18px;
+  background: var(--karta);
+  border: 1px solid var(--caro);
+  border-radius: 14px;
+  padding: 22px;
+}
+.filtry label { display: block; font-weight: bold; margin-bottom: 6px; }
+.velka-cena { font-size: 2rem; font-weight: bold; }
+.filtry input[type=range] { width: 100%; }
+select { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid var(--caro); border-radius: 8px; }
+
+/* ===== Tlačítka (kategorie, Detail, Odeslat) ===== */
+button, .tlacitko {
+  background: var(--zluta);
+  color: var(--text);
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+#kategorie { display: flex; flex-wrap: wrap; gap: 8px; }
+#kategorie button { background: var(--karta); border: 1px solid var(--caro); border-radius: 999px; }
+#kategorie button.aktivni { background: var(--zluta); border-color: var(--zluta); }  /* vybraná kategorie */
+
+h2 { font-size: 1.8rem; margin: 30px 0 16px; }
+
+/* ===== Vyhledávací řádek ===== */
+.hledani-box {
+  grid-column: 1 / -1;       /* přes všechny sloupce panelu */
+  position: relative;        /* aby šla lupa umístit dovnitř řádku */
+}
+.hledani-box svg {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  color: var(--seda);
+  pointer-events: none;      /* klik "propadne" do řádku */
+}
+.hledani {
+  width: 100%;
+  padding: 16px 20px 16px 56px;   /* vlevo místo pro lupu */
+  font-size: 1.15rem;
+  background: var(--pozadi);
+  border: 2px solid var(--caro);
+  border-radius: 999px;           /* zaoblené "pilulkové" okraje */
+  outline: none;
+}
+.hledani:focus {                  /* když do řádku klikneš */
+  background: var(--karta);
+  border-color: var(--zluta);
+  box-shadow: 0 0 0 4px rgba(242, 183, 5, .25);
+}
+
+/* ===== Návrhy pod vyhledávacím řádkem (našeptávač) ===== */
+.napoveda {
+  position: absolute;        /* seznam se "vznáší" pod řádkem a nerozšiřuje stránku */
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 8px 0 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--karta);
+  border: 1px solid var(--caro);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  z-index: 20;               /* aby byl nad ostatními prvky */
+}
+.napoveda li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.napoveda li:hover,
+.napoveda li.aktivni { background: var(--pozadi); }   /* zvýrazněný návrh */
+.napoveda-cena { color: var(--seda); white-space: nowrap; }
+
+/* ===== Rozšířené hledání ===== */
+.rozsirene-box { grid-column: 1 / -1; }      /* přes celou šířku panelu */
+.tlacitko-okraj {                            /* tlačítko jen s okrajem */
+  background: transparent;
+  border: 2px solid var(--caro);
+  color: var(--text);
+}
+.tlacitko-okraj:hover { border-color: var(--zluta); }
+.rozsirene { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--caro); }
+.rozsirene-mrizka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));   /* tolik sloupců, kolik se vejde */
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.od-do { display: flex; align-items: center; gap: 8px; }
+.rozsirene input[type=number] {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid var(--caro);
+  border-radius: 8px;
+}
+.vybava-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 6px 16px;
+  margin: 8px 0 16px;
+}
+.vybava-box label { display: flex; align-items: center; gap: 8px; font-weight: normal; margin: 0; cursor: pointer; }
+
+/* ===== Karty aut ===== */
+.mrizka { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.karta { background: var(--karta); border: 1px solid var(--caro); border-radius: 14px; overflow: hidden; }
+.obrazek {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 150px;
+  padding: 0 24px 14px;
+  background: linear-gradient(var(--caro), transparent);
+}
+.obrazek svg { width: 100%; max-width: 240px; }
+.stitek {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--karta); border: 1px solid var(--caro); border-radius: 6px;
+  padding: 1px 9px; font-size: .85rem; font-weight: bold;
+}
+.telo-karty { padding: 16px 18px 18px; }
+.telo-karty h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.telo-karty a { text-decoration: none; }
+.udaje { color: var(--seda); margin: 0 0 12px; }
+.dole { display: flex; justify-content: space-between; align-items: center; }
+.cena { font-size: 1.5rem; font-weight: bold; }
+.prazdno { padding: 40px; text-align: center; color: var(--seda); }
+
+/* ===== Kontakt ===== */
+.kontakt { background: var(--text); color: var(--pozadi); padding: 50px 0; margin-top: 60px; }
+.kontakt-obsah { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.kontakt h2 { margin-top: 0; }
+.kontakt input, .kontakt textarea {
+  width: 100%; padding: 11px; margin-bottom: 12px;
+  font-size: 1rem; font-family: inherit; border: 0; border-radius: 8px;
+}
+.kontakt textarea { min-height: 90px; }
+
+/* ===== Stránka s detailem auta ===== */
+.zpet { display: inline-block; margin: 10px 0 18px; font-weight: bold; }
+.detail-hlavni { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+.detail-obrazek { background: linear-gradient(var(--caro), transparent); border-radius: 14px; padding: 40px 28px 24px; }
+.detail-obrazek svg { width: 100%; }
+.detail-hlavni h1 { margin: 10px 0; }
+.sloupce { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; margin-top: 40px; }
+.sloupce h2 { margin-top: 0; font-size: 1.3rem; }
+.sloupce ul { padding-left: 20px; margin: 0; }
+.podobna a { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--caro); text-decoration: none; }
+.patka { text-align: center; color: var(--seda); padding: 24px; }
+
+/* ===== Mobil: na úzkém displeji dáme všechno pod sebe ===== */
+@media (max-width: 760px) {
+  .filtry, .kontakt-obsah, .detail-hlavni { grid-template-columns: 1fr; }
+}
